@@ -1,0 +1,9 @@
+.venv
+tmp
+.env
+.cache
+__pycache__
+.vscode
+trace_replay
+evals
+notebooks

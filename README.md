@@ -152,3 +152,14 @@ and API cost before merging. Keep ordinary pytest checks separate from the
 label-triggered evaluation runs.
 
 Tech: Python · pytest · GitHub Actions · OpenAI Responses API · minsearch · uv
+
+## [Deploying an AI Agent with Docker, Cloud Run, and GitHub Actions](2026/2026-12-01-deploying-ai-agent-cloud-run)
+
+December 1, 2026
+
+Containerize a PydanticAI documentation agent with a Streamlit UI, deploy it to
+Google Cloud Run through Artifact Registry, and automate test-gated rollouts
+with GitHub Actions and Workload Identity Federation.
+
+Tech: Python · PydanticAI · Streamlit · Docker · Google Cloud Run · Artifact Registry ·
+GitHub Actions · Workload Identity Federation · Logfire · pytest · `uv`
