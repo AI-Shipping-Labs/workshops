@@ -1,0 +1,16 @@
+name: Check workshop Python imports
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+jobs:
+  check-python-imports:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.14'
+      - run: python scripts/check_python_imports.py
