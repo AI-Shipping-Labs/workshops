@@ -52,7 +52,7 @@ Add a dated entry to the root `README.md` in chronological order:
 ```markdown
 ## [<Workshop title>](<Dated code folder>)
 
-<Month D, YYYY>
+<Month D, YYYY> · [Workshop page](<Verified event or tutorial URL>)
 
 <Two or three sentences about the project and what is covered.>
 
