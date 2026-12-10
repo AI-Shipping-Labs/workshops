@@ -1,37 +1,52 @@
 # Prompt Injection
 
-[Follow the tutorial on AI Shipping Labs](https://aishippinglabs.com/workshops/prompt-injection).
+[Follow the workshop on AI Shipping Labs](https://aishippinglabs.com/events/72/prompt-injection-workshop).
 
-Workshop code from the AI Shipping Labs session "Prompt Injection" on December 9, 2026. We start from the FAQ agent from [End-to-End Agent Deployment](../2026-04-21-end-to-end-agent-deployment) and add defenses against prompt injection.
+Add defenses to the FAQ agent from [End-to-End Agent Deployment](../2026-04-21-end-to-end-agent-deployment).
+The app keeps conversation history on the server, searches a reviewed FAQ
+snapshot, filters outgoing answers, and requires confirmation for refunds.
 
-This folder contains the defensive code only. The red-team eval cases are attack inputs for this specific app, so they aren't published.
+## Architecture
 
-## What's added to the April agent
+FastAPI streams answers to the browser. The agent loop calls OpenAI and
+searches the reviewed FAQ locally.
 
-- `refunds.py`: a mock refund backend. The agent's `request_refund` tool only creates a pending proposal; rules (signed-in owner, full amount, one call per request, daily cap, reason redaction) are enforced in code, and a refund is issued only through `POST /refunds/{proposal_id}/confirm`.
-- `sessions.py`: server-owned conversation sessions. Clients send only `session_id`; a request with `history` is rejected with HTTP 422 (`schemas.py`).
-- `output_filter.py`: a deterministic filter for every answer (link allowlist, user data in URLs, images, pipe-to-shell commands, unknown citations, card numbers and API keys, look-alike domains, self-disclosure). Streaming uses `LineBufferedFilter`.
-- `search.py` + `faq_data/`: the app indexes a reviewed FAQ snapshot pinned by SHA-256 in `faq_data/manifest.json` and refuses to start on a mismatch.
-- `faq_update.py` + `faq_scan.py`: review upstream FAQ changes (diff, scan, explicit approval, quarantine, rollback).
-- `agent.py`: hardened system prompt, search results labelled as reference data, refund tool offered only to signed-in users, tool-argument PII redaction.
-- `app.py`: stub bearer-token sign-in (`alice-token`, `bob-token`, `carol-token`), and one JSON audit line per answer (`FAQ_AUDIT_LOG`).
-- `grounding.py`: an optional grounding check for risky claims. Not wired into `agent.py`.
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="diagrams/overview-dark.svg">
+  <img alt="FastAPI streams results to the browser while the application's agent loop exchanges model messages with OpenAI and executes FAQ searches locally." src="diagrams/overview.svg">
+</picture>
 
-## Running locally
+## Prerequisites
+
+Install Python 3.14, `uv`, Node.js with `npm`, and `make`. Set
+`OPENAI_API_KEY` in the environment where you run the backend.
+
+## Run locally
+
+From the workshop folder, install the dependencies and start FastAPI.
 
 ```bash
 uv sync --locked
 make frontend-install
-echo "OPENAI_API_KEY=your-openai-key" > .env
-make dev        # backend on :8000
-make frontend   # Vite dev server, second terminal
+make dev
 ```
 
-Sign in as a test user by sending `Authorization: Bearer alice-token`. Without it, the agent has only the `search` tool.
-
-To review FAQ updates:
+In a second terminal, start the frontend from the same directory.
 
 ```bash
-uv run python -I faq_update.py                      # review report only
-uv run python -I faq_update.py --accept-clean-only  # apply clean changes
+make frontend
 ```
+
+Open the URL Vite prints to try the FAQ chat.
+
+## Code overview
+
+These files implement the defensive layers shown in the [workshop write-up](https://aishippinglabs.com/workshops/prompt-injection).
+
+- [Refund rules](refunds.py) validate proposals before a separate confirmation step.
+- [Session handling](sessions.py) keeps conversation history on the server.
+- [Output filter](output_filter.py) checks complete and streamed answers.
+- [FAQ search](search.py) indexes a reviewed snapshot verified against [its manifest](faq_data/manifest.json).
+- [FAQ updates](faq_update.py) let an operator review and approve changes to the snapshot.
+- [Agent](agent.py) treats search results as reference data and limits tool access by sign-in.
+- [API](app.py) serves the chat endpoints and writes audit records.

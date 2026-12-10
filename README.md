@@ -171,9 +171,9 @@ GitHub Actions · Workload Identity Federation · Logfire · pytest · `uv`
 
 December 9, 2026
 
-Defend a FastAPI FAQ agent against prompt injection: refund rules in code with a
-Confirm step, server-side conversation history, an output filter, a reviewed FAQ
-snapshot, and a hardened system prompt. The folder holds the defensive code only.
+Add layered defenses to a FastAPI FAQ agent. Keep conversation history on the
+server, review the FAQ snapshot, filter outgoing answers, and require
+confirmation for refunds.
 
 Tech: Python · FastAPI · OpenAI Responses API · minsearch · Vite · `uv`
 
