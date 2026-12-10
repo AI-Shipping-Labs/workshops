@@ -1,0 +1,22 @@
+{
+  "title": "Three judges over one eval run",
+  "description": "The same agent answers and tool calls go to all three judges, and each judge scores the same three good or bad checks.",
+  "style": "asl-light",
+  "canvas": {"width": 760, "height": 540},
+  "layout": {"type": "manual", "card_width": 210, "card_height": 100},
+  "nodes": [
+    {"id": "run", "title": "Agent eval run", "subtitle": "answers + tool calls", "icon": "robot", "color": "amber", "x": 275, "y": 40},
+    {"id": "openai", "title": "OpenAI judge", "subtitle": "structured output + reasoning", "icon": "shield", "color": "blue", "x": 30, "y": 240},
+    {"id": "jev", "title": "Jev judge", "subtitle": "typed decisions, no prose", "icon": "check", "color": "purple", "x": 275, "y": 240},
+    {"id": "laya", "title": "Laya judge", "subtitle": "open weights, runs locally", "icon": "terminal", "color": "blue", "x": 520, "y": 240},
+    {"id": "score", "title": "Scores and cost reports", "subtitle": "counts and costs per run", "icon": "document", "color": "green", "x": 30, "y": 400, "width": 700}
+  ],
+  "edges": [
+    {"from": "run", "to": "jev"},
+    {"from": "run", "to": "openai", "route": "orthogonal"},
+    {"from": "run", "to": "laya", "route": "orthogonal"},
+    {"from": "openai", "to": "score", "route": "orthogonal"},
+    {"from": "jev", "to": "score", "route": "orthogonal"},
+    {"from": "laya", "to": "score", "route": "orthogonal"}
+  ]
+}

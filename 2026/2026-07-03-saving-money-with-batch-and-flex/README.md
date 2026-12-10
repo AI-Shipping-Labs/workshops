@@ -1,6 +1,6 @@
 # Saving Money with Batch and Flex
 
-[Follow the tutorial on AI Shipping Labs](https://aishippinglabs.com/workshops/eval-framework-batch-flex).
+[Follow the workshop on AI Shipping Labs](https://aishippinglabs.com/workshops/eval-framework-batch-flex).
 
 This directory contains the workshop code for the AI Shipping Labs session
 "Saving Money with Batch and Flex" on July 3, 2026.
@@ -9,7 +9,7 @@ The workshop uses an FAQ agent evaluation pipeline to show where OpenAI Batch,
 Flex processing, and prompt caching reduce cost without changing the core eval
 workflow.
 
-## Overview
+## Architecture
 
 Synthetic question generation and judging contain independent requests that
 can use Batch. The evaluated agent keeps its dependent model-and-tool turns
@@ -30,32 +30,9 @@ live, while generation also has a Flex execution option:
 OPENAI_API_KEY=sk-...
 ```
 
-## What's In This Code
+## Run locally
 
-- `agent.py`, `search.py`, `renderer.py`: a minimal FAQ agent used as the eval
-  target.
-- `cli.py`: quick terminal runner for trying the FAQ agent by hand.
-- `evals/synthetic/generate.py`: baseline live generation of synthetic eval
-  questions.
-- `evals/synthetic/generate_batch.py`: the same question generation through the
-  Batch API.
-- `evals/synthetic/run.py`: runs the live FAQ agent on generated questions and
-  records answers plus tool-call trajectories.
-- `evals/synthetic/judge.py`: LLM judge prompts and output schemas.
-- `evals/synthetic/run_judge_batch.py`: runs judge checks through the Batch API.
-- `evals/synthetic/flex/generate_flex.py`: uses Flex processing for cheaper
-  real-time generation with token/cost reporting.
-- `evals/synthetic/flex/flex_caching_example.py`: demonstrates Flex plus prompt
-  caching on repeated requests with a large shared prompt prefix.
-- `evals/synthetic/data/questions_sample.csv`: small sample question set for
-  running the agent without generating a full dataset first.
-- `evals/synthetic/data/evals_run_sample.json`: small sample agent run for
-  trying the judge batch flow.
-
-Generated batch state files, JSONL inputs, full eval outputs, and Flex output
-datasets are intentionally git-ignored.
-
-## Setup
+### Setup
 
 ```bash
 uv sync --locked
@@ -68,11 +45,36 @@ If you create `.env` manually:
 OPENAI_API_KEY=sk-...
 ```
 
-## Try The Agent
+### Try The Agent
 
 ```bash
 uv run python cli.py "How do I install Kafka?"
 ```
+
+## Code overview
+
+- [`agent.py`](agent.py), [`search.py`](search.py), [`renderer.py`](renderer.py): a minimal FAQ agent used as the eval
+  target.
+- [`cli.py`](cli.py): quick terminal runner for trying the FAQ agent by hand.
+- [`evals/synthetic/generate.py`](evals/synthetic/generate.py): baseline live generation of synthetic eval
+  questions.
+- [`evals/synthetic/generate_batch.py`](evals/synthetic/generate_batch.py): the same question generation through the
+  Batch API.
+- [`evals/synthetic/run.py`](evals/synthetic/run.py): runs the live FAQ agent on generated questions and
+  records answers plus tool-call trajectories.
+- [`evals/synthetic/judge.py`](evals/synthetic/judge.py): LLM judge prompts and output schemas.
+- [`evals/synthetic/run_judge_batch.py`](evals/synthetic/run_judge_batch.py): runs judge checks through the Batch API.
+- [`evals/synthetic/flex/generate_flex.py`](evals/synthetic/flex/generate_flex.py): uses Flex processing for cheaper
+  real-time generation with token/cost reporting.
+- [`evals/synthetic/flex/flex_caching_example.py`](evals/synthetic/flex/flex_caching_example.py): demonstrates Flex plus prompt
+  caching on repeated requests with a large shared prompt prefix.
+- [`evals/synthetic/data/questions_sample.csv`](evals/synthetic/data/questions_sample.csv): small sample question set for
+  running the agent without generating a full dataset first.
+- [`evals/synthetic/data/evals_run_sample.json`](evals/synthetic/data/evals_run_sample.json): small sample agent run for
+  trying the judge batch flow.
+
+Generated batch state files, JSONL inputs, full eval outputs, and Flex output
+datasets are intentionally git-ignored.
 
 ## Baseline: Live Synthetic Generation
 

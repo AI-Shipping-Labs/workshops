@@ -1,0 +1,69 @@
+{
+  "title": "Automated deployment pipeline to Cloud Run",
+  "description": "Every push to main runs pytest in GitHub Actions, builds a Docker image for Artifact Registry, and deploys a new Cloud Run revision.",
+  "style": "asl-light",
+  "canvas": {
+    "width": 740,
+    "height": 420
+  },
+  "layout": {
+    "type": "manual",
+    "card_width": 230,
+    "card_height": 100
+  },
+  "nodes": [
+    {
+      "id": "repo",
+      "title": "GitHub repository",
+      "subtitle": "Streamlit app, Dockerfile, tests",
+      "icon": "github",
+      "color": "blue",
+      "x": 30,
+      "y": 70
+    },
+    {
+      "id": "actions",
+      "title": "GitHub Actions",
+      "subtitle": "pytest and OIDC auth",
+      "icon": "settings",
+      "color": "purple",
+      "x": 480,
+      "y": 70
+    },
+    {
+      "id": "registry",
+      "title": "Artifact Registry",
+      "subtitle": "Tagged Docker images",
+      "icon": "container",
+      "color": "amber",
+      "x": 480,
+      "y": 260
+    },
+    {
+      "id": "cloudrun",
+      "title": "Google Cloud Run",
+      "subtitle": "HTTPS app and health check",
+      "icon": "browser",
+      "color": "green",
+      "x": 30,
+      "y": 260
+    }
+  ],
+  "edges": [
+    {
+      "from": "repo",
+      "to": "actions",
+      "label": "push to main"
+    },
+    {
+      "from": "actions",
+      "to": "registry",
+      "label": "docker push"
+    },
+    {
+      "from": "registry",
+      "to": "cloudrun",
+      "label": "deploy revision"
+    }
+  ]
+}

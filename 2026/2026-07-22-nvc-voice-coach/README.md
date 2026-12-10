@@ -1,6 +1,6 @@
-# Luma — NVC Voice Coach
+# Luma: NVC Voice Coach
 
-[View the workshop session on AI Shipping Labs](https://aishippinglabs.com/events/41/freestyle-workshop-july-22-2026).
+[Follow the workshop on AI Shipping Labs](https://aishippinglabs.com/events/43/ai-voice-coach-elevenlabs).
 
 A private-by-default web prototype using ElevenLabs ElevenAgents (the managed-platform Option C from the project brief).
 
@@ -15,7 +15,11 @@ separate from the app's live transcript:
   <img alt="Next.js keeps the API key and obtains signed session URLs, while the browser streams directly to ElevenAgents and provider-side conversation retention remains separate from the app's live transcript." src="diagrams/overview.svg">
 </picture>
 
-## Setup
+## Prerequisites
+
+Install Node.js with `npm`. You'll need an ElevenLabs account, an agent, an API key, and a microphone to try a live conversation.
+
+## Run locally
 
 ### Get the ElevenLabs credentials
 
@@ -61,6 +65,14 @@ npm run dev
 Open `http://localhost:3000`.
 
 The browser requests a short-lived signed conversation URL from the Next.js server. The ElevenLabs API key never reaches client-side code.
+
+## Code overview
+
+These files connect the web app to ElevenLabs.
+
+- [Coach component](components/coach.tsx) handles the browser conversation.
+- [Signed URL route](app/api/elevenlabs/signed-url/route.ts) starts authorized sessions.
+- [Coach prompt](config/coach-prompt.txt) defines the coach's instructions.
 
 ## Included
 

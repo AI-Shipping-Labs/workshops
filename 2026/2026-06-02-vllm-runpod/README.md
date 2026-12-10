@@ -1,6 +1,6 @@
 # Serving Open-Source Models with vLLM and RunPod
 
-[Follow the tutorial on AI Shipping Labs](https://aishippinglabs.com/workshops/serving-open-models-vllm-runpod).
+[Follow the workshop on AI Shipping Labs](https://aishippinglabs.com/workshops/serving-open-models-vllm-runpod).
 
 In this workshop, you serve an open-source model with vLLM on RunPod and expose
 it through vLLM's OpenAI-compatible API. You then verify GPU access inside the
@@ -20,7 +20,15 @@ on a RunPod GPU. Model weights download into a persistent cache at startup:
   <img alt="The local Python agent executes FAQ search and exchanges model turns with vLLM on a RunPod GPU, while model weights download into a persistent cache at startup." src="diagrams/overview.svg">
 </picture>
 
-## Project Structure
+## Prerequisites
+
+Install Python 3.11 and `uv` for the local examples. The hosted model requires a RunPod GPU pod and API credentials. See [RunPod deployment](#reproducible-runpod-deployment) for the account and pod setup.
+
+## Run locally
+
+Once the vLLM endpoint is running, follow [Test GPU Usage](#test-gpu-usage) to check it. Then follow [Test Tool Use](#test-tool-use) to run the FAQ agent against it.
+
+## Code overview
 
 You'll work with this project layout:
 
@@ -46,11 +54,11 @@ You'll work with this project layout:
 
 You'll use these paths:
 
-- `src/check_vllm_gpu.py`: smoke-tests a vLLM OpenAI-compatible endpoint.
-- `src/vllm_tool_agent.py`: runs the FAQ agent against vLLM.
-- `deploy/runpod/`: RunPod deployment helper and environment example.
-- `scripts/`: small operational utilities.
-- `docs/`: setup notes and historical command snippets.
+- [`src/check_vllm_gpu.py`](src/check_vllm_gpu.py): smoke-tests a vLLM OpenAI-compatible endpoint.
+- [`src/vllm_tool_agent.py`](src/vllm_tool_agent.py): runs the FAQ agent against vLLM.
+- [`deploy/runpod/`](deploy/runpod/): RunPod deployment helper and environment example.
+- [`scripts/`](scripts/): small operational utilities.
+- [`docs/`](docs/): setup notes and historical command snippets.
 
 ## Reproducible RunPod Deployment
 

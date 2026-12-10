@@ -1,9 +1,11 @@
 # AI CV Pipeline
 
-[Follow the tutorial on AI Shipping Labs](https://aishippinglabs.com/workshops/tailor-cv-ai-engineering).
+[Follow the workshop on AI Shipping Labs](https://aishippinglabs.com/workshops/tailor-cv-ai-engineering).
 
 This directory contains the workshop code and example data for building focused,
 ATS-friendly AI engineering CVs from structured YAML.
+
+## Architecture
 
 Each tailored CV has its own editable YAML source. All variants use the same
 renderer, and HTML and PDF are derived outputs:
@@ -15,18 +17,11 @@ renderer, and HTML and PDF are derived outputs:
 
 Generated `cv.html` and `cv.pdf` files are intentionally git-ignored.
 
-## What's In This Code
+## Prerequisites
 
-- `CV-PROCESS.md`: reusable editorial playbook for turning raw CV material into a
-  focused AI engineering resume.
-- `cv/render.py`: self-contained `uv` script that renders YAML into a
-  print-ready Harvard-format HTML CV.
-- `cv/README.md`: renderer usage, folder conventions, and YAML conventions.
-- `cv/alexey/cv.yml`: base public example.
-- `cv/alexey-edtech/cv.yml`: education-focused variant.
-- `cv/alexey-knowunity/cv.yml`: company-targeted variant.
+Install Python 3.11 or newer and `uv`. Use a Chromium browser if you want to print the generated HTML to PDF.
 
-## Running Locally
+## Run locally
 
 ```bash
 cd cv
@@ -41,6 +36,17 @@ To make a PDF from a rendered HTML file:
 chromium --headless --no-pdf-header-footer \
   --print-to-pdf=alexey/cv.pdf file://$PWD/alexey/cv.html
 ```
+
+## Code overview
+
+- [`CV-PROCESS.md`](CV-PROCESS.md): reusable editorial playbook for turning raw CV material into a
+  focused AI engineering resume.
+- [`cv/render.py`](cv/render.py): self-contained `uv` script that renders YAML into a
+  print-ready Harvard-format HTML CV.
+- [`cv/README.md`](cv/README.md): renderer usage, folder conventions, and YAML conventions.
+- [`cv/alexey/cv.yml`](cv/alexey/cv.yml): base public example.
+- [`cv/alexey-edtech/cv.yml`](cv/alexey-edtech/cv.yml): education-focused variant.
+- [`cv/alexey-knowunity/cv.yml`](cv/alexey-knowunity/cv.yml): company-targeted variant.
 
 ## Publication Boundary
 

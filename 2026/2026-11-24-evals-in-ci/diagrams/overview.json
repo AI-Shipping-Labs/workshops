@@ -1,0 +1,95 @@
+{
+  "title": "Baseline and feature evaluation",
+  "description": "The workflow runs the same questions on the baseline and the feature branch, then reports quality and cost differences using one judge.",
+  "style": "asl-light",
+  "canvas": {
+    "width": 700,
+    "height": 586
+  },
+  "layout": {
+    "type": "manual",
+    "card_width": 210,
+    "card_height": 94
+  },
+  "nodes": [
+    {
+      "id": "cases",
+      "title": "Eval questions",
+      "subtitle": "Fixed sample and seed",
+      "icon": "document",
+      "color": "blue",
+      "x": 245,
+      "y": 25
+    },
+    {
+      "id": "base",
+      "title": "Baseline run",
+      "subtitle": "Main at the merge base",
+      "icon": "robot",
+      "color": "purple",
+      "x": 25,
+      "y": 163
+    },
+    {
+      "id": "pr",
+      "title": "Feature run",
+      "subtitle": "Pull request version",
+      "icon": "pull-request",
+      "color": "purple",
+      "x": 465,
+      "y": 163
+    },
+    {
+      "id": "compare",
+      "title": "Compare runs",
+      "subtitle": "Same judge and checks",
+      "icon": "settings",
+      "color": "amber",
+      "x": 245,
+      "y": 325
+    },
+    {
+      "id": "report",
+      "title": "PR report",
+      "subtitle": "Quality and cost deltas",
+      "icon": "document",
+      "color": "green",
+      "x": 245,
+      "y": 467
+    }
+  ],
+  "edges": [
+    {
+      "from": "cases",
+      "to": "base",
+      "route": "orthogonal",
+      "from_anchor": "left",
+      "to_anchor": "top"
+    },
+    {
+      "from": "cases",
+      "to": "pr",
+      "route": "orthogonal",
+      "from_anchor": "right",
+      "to_anchor": "top"
+    },
+    {
+      "from": "base",
+      "to": "compare",
+      "route": "orthogonal",
+      "from_anchor": "bottom",
+      "to_anchor": "left"
+    },
+    {
+      "from": "pr",
+      "to": "compare",
+      "route": "orthogonal",
+      "from_anchor": "bottom",
+      "to_anchor": "right"
+    },
+    {
+      "from": "compare",
+      "to": "report"
+    }
+  ]
+}

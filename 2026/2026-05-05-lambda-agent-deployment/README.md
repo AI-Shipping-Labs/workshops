@@ -1,10 +1,10 @@
 # Deploying an Agent to AWS Lambda
 
-[Follow the tutorial on AI Shipping Labs](https://aishippinglabs.com/workshops/lambda-agent-deployment).
+[Follow the workshop on AI Shipping Labs](https://aishippinglabs.com/workshops/lambda-agent-deployment).
 
 This project serves a Vite frontend and an OpenAI-powered FAQ agent from one AWS Lambda Function URL.
 
-## Overview
+## Architecture
 
 The browser uses one Function URL for frontend files and agent requests. A
 custom Python runtime serves the bundled UI and streams results from its local
@@ -15,7 +15,37 @@ agent loop:
   <img alt="The browser uses one Function URL for frontend files and agent requests; a custom Python runtime serves the bundled UI and streams results from its local agent loop." src="diagrams/overview.svg">
 </picture>
 
-## Project Layout
+## Prerequisites
+
+Install Python 3.14, `uv`, Node.js with `npm`, and `make` for local development. Set `OPENAI_API_KEY` before running the agent. The [AWS deployment steps](#deploying-to-aws-lambda) list the additional cloud requirements.
+
+## Run locally
+
+Run the backend and frontend locally:
+
+```bash
+export OPENAI_API_KEY=sk-...
+make dev
+```
+
+Open the Vite URL, usually `http://127.0.0.1:5173`.
+
+This starts:
+
+- a local Python backend on `http://127.0.0.1:8000`
+- the Vite frontend on `http://127.0.0.1:5173`
+
+The frontend proxies `/ask`, `/ask/stream`, and `/health` to the local backend,
+so SSE works without rebuilding the Docker image. Vite hot reloads frontend
+changes, but backend changes need a restart.
+
+Run the backend separately with:
+
+```bash
+make backend
+```
+
+## Code overview
 
 This tree shows the files and directories in the project:
 
@@ -50,7 +80,7 @@ frontend is copied into the Lambda image and served by `backend/lambda_runtime.p
 
 Use `make` for common workflows, with local development helpers in `scripts/` and deployment helpers in `deploy/scripts/`.
 
-## Local Checks
+## Tests and benchmarks
 
 Run these checks locally:
 
@@ -58,32 +88,6 @@ Run these checks locally:
 uv sync --locked
 cd frontend && npm run build
 deploy/scripts/build-image.sh
-```
-
-## Local Development Without Docker
-
-Run the backend and frontend locally:
-
-```bash
-export OPENAI_API_KEY=sk-...
-make dev
-```
-
-Open the Vite URL, usually `http://127.0.0.1:5173`.
-
-This starts:
-
-- a local Python backend on `http://127.0.0.1:8000`
-- the Vite frontend on `http://127.0.0.1:5173`
-
-The frontend proxies `/ask`, `/ask/stream`, and `/health` to the local backend,
-so SSE works without rebuilding the Docker image. Vite hot reloads frontend
-changes, but backend changes need a restart.
-
-Run the backend separately with:
-
-```bash
-make backend
 ```
 
 ## Testing Locally With The Production Image

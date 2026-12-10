@@ -1,24 +1,27 @@
 # Evals in CI
 
+[Follow the workshop on AI Shipping Labs](https://aishippinglabs.com/events/69/aishl-workshop-evals-in-ci).
+
 Code from the AI Shipping Labs workshop "Evals in CI" (November 24, 2026).
 
 The base is the FAQ agent and eval pipeline from
 [Using Jev for LLM Evaluations](https://github.com/AI-Shipping-Labs/workshops/tree/main/2026/2026-09-22-using-jev-for-llm-evaluations).
 I kept only the OpenAI baseline judge and removed the Jev and Laya judges.
 
-## What's here
+## Architecture
 
-- `agent.py`, `search.py`, `renderer.py`, `cli.py`: the FAQ agent. It uses the
-  OpenAI Responses API with one `search` tool over the DE Zoomcamp FAQ (`minsearch`).
-- `evals/synthetic/run.py`: runs the agent over `questions_sample.csv` (50 questions)
-  and saves answers plus tool trajectories to `evals_run_*.json`.
-- `evals/synthetic/judge.py` and `run_judge.py`: an LLM judge (`gpt-5.4-mini`) with
-  three good/bad checks: correctness, instruction following and trajectory. It writes
-  `*_judged.json` and a Markdown/JSON report with the cost.
-- `evals/synthetic/data/evals_run_sample.json`: a recorded 10-entry run. You can try
-  the judge on it without running the agent.
+The workflow runs the same questions on the baseline and the feature branch, then reports quality and cost differences using one judge.
 
-## Setup
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="diagrams/overview-dark.svg">
+  <img alt="The workflow runs the same questions on the baseline and the feature branch, then reports quality and cost differences using one judge." src="diagrams/overview.svg">
+</picture>
+
+## Prerequisites
+
+Install Python 3.14 and `uv`. Set `OPENAI_API_KEY` for live agent runs and judging. To try the workflow in your own repository, add the same key as a GitHub Actions secret.
+
+## Run locally
 
 ```bash
 uv sync
@@ -28,7 +31,19 @@ uv run python -m evals.synthetic.run --limit 5 --concurrency 3
 uv run python -m evals.synthetic.run_judge --data evals/synthetic/data/evals_run_sample.json
 ```
 
-## Tests and CI
+## Code overview
+
+- [`agent.py`](agent.py), [`search.py`](search.py), [`renderer.py`](renderer.py), [`cli.py`](cli.py): the FAQ agent. It uses the
+  OpenAI Responses API with one `search` tool over the DE Zoomcamp FAQ (`minsearch`).
+- [`evals/synthetic/run.py`](evals/synthetic/run.py): runs the agent over `questions_sample.csv` (50 questions)
+  and saves answers plus tool trajectories to `evals_run_*.json`.
+- [`evals/synthetic/judge.py`](evals/synthetic/judge.py) and `run_judge.py`: an LLM judge (`gpt-5.4-mini`) with
+  three good/bad checks: correctness, instruction following and trajectory. It writes
+  `*_judged.json` and a Markdown/JSON report with the cost.
+- [`evals/synthetic/data/evals_run_sample.json`](evals/synthetic/data/evals_run_sample.json): a recorded 10-entry run. You can try
+  the judge on it without running the agent.
+
+## Tests and benchmarks
 
 ```bash
 uv run pytest -v

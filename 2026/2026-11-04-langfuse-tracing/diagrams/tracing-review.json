@@ -1,0 +1,67 @@
+{
+  "title": "Review before creating reference answers",
+  "description": "We capture the agent's calls automatically, but review its answers before creating reference answers.",
+  "style": "asl-light",
+  "canvas": {
+    "width": 740,
+    "height": 440
+  },
+  "layout": {
+    "type": "manual",
+    "card_width": 260,
+    "card_height": 100
+  },
+  "nodes": [
+    {
+      "id": "agent",
+      "title": "FAQ agent",
+      "subtitle": "Model calls and FAQ searches",
+      "icon": "robot",
+      "color": "purple",
+      "x": 40,
+      "y": 80
+    },
+    {
+      "id": "traces",
+      "title": "Langfuse traces",
+      "subtitle": "Observed inputs and answers",
+      "icon": "observability",
+      "color": "amber",
+      "x": 440,
+      "y": 80
+    },
+    {
+      "id": "review",
+      "title": "Human review",
+      "subtitle": "Correct answer or correction",
+      "icon": "user",
+      "color": "blue",
+      "x": 440,
+      "y": 280
+    },
+    {
+      "id": "dataset",
+      "title": "Evaluation dataset",
+      "subtitle": "Reviewed expected answers",
+      "icon": "database",
+      "color": "green",
+      "x": 40,
+      "y": 280
+    }
+  ],
+  "edges": [
+    {
+      "from": "agent",
+      "to": "traces"
+    },
+    {
+      "from": "traces",
+      "to": "review"
+    },
+    {
+      "from": "review",
+      "to": "dataset",
+      "color": "green"
+    }
+  ]
+}

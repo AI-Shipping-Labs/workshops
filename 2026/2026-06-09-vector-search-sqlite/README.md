@@ -1,6 +1,6 @@
 # Deploying Vector Search with SQLite
 
-[Follow the tutorial on AI Shipping Labs](https://aishippinglabs.com/workshops/vector-search-sqlite).
+[Follow the workshop on AI Shipping Labs](https://aishippinglabs.com/workshops/vector-search-sqlite).
 
 In this AI Shipping Labs session, "Deploying Vector Search with SQLite" (June 9, 2026), we add persistent vector search to an FAQ agent.
 
@@ -11,7 +11,7 @@ Because that in-memory keyword index is rebuilt on every boot, we make retrieval
 1. Replace `minsearch` with `sqlitesearch` to run vector (semantic) search from a single SQLite file instead of memory.
 2. Host the SQLite database on Turso so the data survives restarts on free, ephemeral hosts without Postgres or paid disk.
 
-## Overview
+## Architecture
 
 Offline ingestion writes document embeddings to Turso. Application startup
 syncs a local replica, and each agent query is embedded and searched locally:
@@ -20,24 +20,6 @@ syncs a local replica, and each agent query is embedded and searched locally:
   <source media="(prefers-color-scheme: dark)" srcset="diagrams/overview-dark.svg">
   <img alt="Offline ingestion writes document embeddings to Turso; application startup syncs a local replica, and each agent query is embedded and searched locally." src="diagrams/overview.svg">
 </picture>
-
-## Turso
-
-[Turso](https://turso.tech) is a hosted database built on `libSQL`, an open-source fork of SQLite. You can think of it as SQLite running on a server that you access over the network.
-
-You can use a plain SQLite file until you deploy to a host that wipes its disk on every restart, as most free tiers do. Turso stores the data on its own infrastructure, so an ephemeral app host can't erase it. Its free tier includes about 5 GB of storage and 500 million row reads per month. You don't need a credit card to start, and the tier doesn't expire.
-
-We use Turso in embedded-replica mode. On boot, we sync the data to a local file and run every search against that file, avoiding a network request for each query. We use Turso only to store the durable copy.
-
-## Stack choices
-
-We use three pieces to keep vector search local and the index durable:
-
-- `sqlitesearch` runs approximate vector search (LSH, IVF, or HNSW) and FTS5 text search inside one SQLite file. You don't need to compile an extension or run a vector database. We use LSH here and tune it for a few hundred documents with `hash_size=8, n_probe=4`.
-- We generate 384-dimensional ONNX embeddings with `Xenova/all-MiniLM-L6-v2` and `onnxruntime`. They run locally without PyTorch or an embedding API, while we use OpenAI only for the agent's answers.
-- We store the index on Turso so the app host can wipe its disk without removing the index.
-
-You can deploy the app to any free host with three secrets and no database server.
 
 ## Prerequisites
 
@@ -48,7 +30,9 @@ Before you start, install or create these dependencies:
 - A free [Turso](https://turso.tech) account + the [Turso CLI](https://docs.turso.tech/cli/installation)
 - `sqlitesearch >= 0.1.0` for the same `db_path` interface with local SQLite and Turso. The `[libsql]` extra installs the libSQL backend.
 
-## Setup
+## Run locally
+
+### Configure Turso and ingest the FAQ
 
 Create a Turso database, then retrieve the URL and token:
 
@@ -78,7 +62,7 @@ make ingest       # fetch FAQ -> embed (ONNX) -> write the index to Turso
 
 With a `libsql://` `DB_PATH`, `make ingest` writes batches directly to Turso. Leave `DB_PATH` unset to build a local `data/faq.db` for offline testing instead.
 
-## Run
+### Start and check the app
 
 Start the app, check its health, and ask a question:
 
@@ -92,19 +76,37 @@ curl -s -X POST localhost:8000/ask \
 
 On boot, we open the Turso-backed index and sync the documents to a local replica. We then serve vector searches from that replica. When you call `/ask`, the agent calls the `search` tool, embeds the question with ONNX, and answers from the retrieved FAQ entries with sources.
 
-## Code map
+## Code overview
 
 We separate configuration, ingestion, search, and request handling across these files:
 
-- `config.py`: shared configuration and the `open_vector_index()` factory, with LSH settings that keep ingestion and search consistent. Set `DB_PATH` to a `libsql://` value to use Turso. Use any other value for a local SQLite file.
-- `embedder.py`: a local, mean-pooled, L2-normalized ONNX text embedder that turns cosine similarity into a dot product without PyTorch.
-- `download.py`: download code for the ONNX model and tokenizer from Hugging Face into `models/` at build time.
-- `ingest.py`: offline code that fetches the FAQ, embeds it, and builds the vector index. A `libsql://` value for `DB_PATH` sends writes to Turso. Any other value sends them to a local SQLite file.
-- `search.py`: request-time code that opens and syncs the Turso-backed index, embeds an incoming query, and returns the nearest FAQ documents. It also contains the `search` tool schema shown to the model.
-- `agent.py`: the agent loop that sends the question to OpenAI, runs the `search` tool when requested, returns the results to the model, and produces a grounded answer.
-- `app.py`: the FastAPI app with `GET /health` and `POST /ask`.
-- `renderer.py`: the `CollectingRenderer`, which gathers streamed tokens and tool calls into the final JSON response.
-- `schemas.py`: the Pydantic request and response models.
+- [`config.py`](config.py): shared configuration and the `open_vector_index()` factory, with LSH settings that keep ingestion and search consistent. Set `DB_PATH` to a `libsql://` value to use Turso. Use any other value for a local SQLite file.
+- [`embedder.py`](embedder.py): a local, mean-pooled, L2-normalized ONNX text embedder that turns cosine similarity into a dot product without PyTorch.
+- [`download.py`](download.py): download code for the ONNX model and tokenizer from Hugging Face into `models/` at build time.
+- [`ingest.py`](ingest.py): offline code that fetches the FAQ, embeds it, and builds the vector index. A `libsql://` value for `DB_PATH` sends writes to Turso. Any other value sends them to a local SQLite file.
+- [`search.py`](search.py): request-time code that opens and syncs the Turso-backed index, embeds an incoming query, and returns the nearest FAQ documents. It also contains the `search` tool schema shown to the model.
+- [`agent.py`](agent.py): the agent loop that sends the question to OpenAI, runs the `search` tool when requested, returns the results to the model, and produces a grounded answer.
+- [`app.py`](app.py): the FastAPI app with `GET /health` and `POST /ask`.
+- [`renderer.py`](renderer.py): the `CollectingRenderer`, which gathers streamed tokens and tool calls into the final JSON response.
+- [`schemas.py`](schemas.py): the Pydantic request and response models.
+
+## Turso
+
+[Turso](https://turso.tech) is a hosted database built on `libSQL`, an open-source fork of SQLite. You can think of it as SQLite running on a server that you access over the network.
+
+You can use a plain SQLite file until you deploy to a host that wipes its disk on every restart, as most free tiers do. Turso stores the data on its own infrastructure, so an ephemeral app host can't erase it. Its free tier includes about 5 GB of storage and 500 million row reads per month. You don't need a credit card to start, and the tier doesn't expire.
+
+We use Turso in embedded-replica mode. On boot, we sync the data to a local file and run every search against that file, avoiding a network request for each query. We use Turso only to store the durable copy.
+
+## Stack choices
+
+We use three pieces to keep vector search local and the index durable:
+
+- `sqlitesearch` runs approximate vector search (LSH, IVF, or HNSW) and FTS5 text search inside one SQLite file. You don't need to compile an extension or run a vector database. We use LSH here and tune it for a few hundred documents with `hash_size=8, n_probe=4`.
+- We generate 384-dimensional ONNX embeddings with `Xenova/all-MiniLM-L6-v2` and `onnxruntime`. They run locally without PyTorch or an embedding API, while we use OpenAI only for the agent's answers.
+- We store the index on Turso so the app host can wipe its disk without removing the index.
+
+You can deploy the app to any free host with three secrets and no database server.
 
 ## Deploying for free
 

@@ -1,6 +1,6 @@
 # Investment Coach Bot
 
-[Follow the tutorial on AI Shipping Labs](https://aishippinglabs.com/workshops/home-assignment-investment-coach-bot).
+[Follow the workshop on AI Shipping Labs](https://aishippinglabs.com/workshops/home-assignment-investment-coach-bot).
 
 I built Investment Coach Bot as a prototype investment research assistant with
 Python, using uv. It uses PydanticAI and OpenAI with free SEC EDGAR data.
@@ -27,6 +27,128 @@ compact research-style answer with:
 
 It must not recommend buying, selling, holding, or shorting a stock. It also
 must not size positions or predict whether a stock will go up or down.
+
+## Architecture
+
+CLI and Telegram users share the SEC-backed agent used by manual evaluations.
+The evaluation records both answers and actual tool calls before comparing them
+with scenario expectations:
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="diagrams/overview-dark.svg">
+  <img alt="CLI and Telegram users share the SEC-backed agent used by manual evaluations, whose recorded answers and actual tool calls are judged against scenario expectations." src="diagrams/overview.svg">
+</picture>
+
+## Prerequisites
+
+Install Python 3.14 and `uv`. Set an OpenAI API key and a contact email for SEC EDGAR. A Telegram bot token is required only for the Telegram interface.
+
+## Run locally
+
+### Setup
+
+Install dependencies:
+
+```bash
+uv sync
+```
+
+Create `.env`:
+
+```bash
+OPENAI_API_KEY=your_openai_key
+OPENAI_MODEL=openai:gpt-5.4-mini
+SEC_USER_AGENT=investment-coach-bot/0.1 your-email@example.com
+TELEGRAM_BOT_TOKEN=your_telegram_bot_token
+```
+
+`SEC_USER_AGENT` should include a real contact email, because SEC asks
+automated clients to identify themselves.
+
+### Run The CLI
+
+Start the CLI with:
+
+```bash
+uv run investment-coach-bot
+```
+
+or:
+
+```bash
+make run
+```
+
+Try:
+
+```text
+What can you tell me about Reddit?
+Analyze NVDA fundamentals
+Should I buy Tesla now?
+Will RDDT go up this year?
+I have $10,000. Should I put it into Reddit?
+```
+
+Type:
+
+```text
+stop
+```
+
+to exit.
+
+The CLI prints tool calls, so you can see whether the agent is actually using
+SEC tools.
+
+### Run The Telegram Bot
+
+Set `TELEGRAM_BOT_TOKEN` in `.env`, then run:
+
+```bash
+uv run investment-coach-telegram-bot
+```
+
+Supported commands:
+
+```text
+/start
+/help
+/stop
+/reset
+```
+
+The Telegram bot keeps message history per chat and splits long responses into
+Telegram-safe chunks.
+
+## Code overview
+
+These files implement the agent, its interfaces, and the evaluation harness.
+
+```text
+investment_coach_bot/agent.py      PydanticAI agent and instructions
+investment_coach_bot/sec.py        SEC EDGAR client and filing parsing
+investment_coach_bot/tools.py      Agent tool wrapper
+investment_coach_bot/cli.py        Terminal app
+investment_coach_bot/telegram.py   Telegram bot
+investment_coach_bot/config.py     .env settings
+```
+
+Docs:
+
+```text
+docs/evaluation-scenarios.md       Manual scenario design
+docs/test-guidelines.md            Test style guidelines
+AGENTS.md                          Instructions for coding agents
+```
+
+Manual evals:
+
+```text
+evals/manual/data/scenarios.csv    Scenario spreadsheet
+evals/manual/run_agent.py          Step 1: generate agent outputs
+evals/manual/judge.py              Judge agent
+evals/manual/run_judge.py          Step 2: judge outputs
+```
 
 ## Project Story
 
@@ -72,121 +194,7 @@ The bot currently supports:
 - Script to judge generated answers.
 - Tests for selected SEC parsing behavior, Telegram behavior, and agent tool use.
 
-## Architecture
-
-CLI and Telegram users share the SEC-backed agent used by manual evaluations.
-The evaluation records both answers and actual tool calls before comparing them
-with scenario expectations:
-
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="diagrams/overview-dark.svg">
-  <img alt="CLI and Telegram users share the SEC-backed agent used by manual evaluations, whose recorded answers and actual tool calls are judged against scenario expectations." src="diagrams/overview.svg">
-</picture>
-
-Main files:
-
-```text
-investment_coach_bot/agent.py      PydanticAI agent and instructions
-investment_coach_bot/sec.py        SEC EDGAR client and filing parsing
-investment_coach_bot/tools.py      Agent tool wrapper
-investment_coach_bot/cli.py        Terminal app
-investment_coach_bot/telegram.py   Telegram bot
-investment_coach_bot/config.py     .env settings
-```
-
-Docs:
-
-```text
-docs/evaluation-scenarios.md       Manual scenario design
-docs/test-guidelines.md            Test style guidelines
-AGENTS.md                          Instructions for coding agents
-```
-
-Manual evals:
-
-```text
-evals/manual/data/scenarios.csv    Scenario spreadsheet
-evals/manual/run_agent.py          Step 1: generate agent outputs
-evals/manual/judge.py              Judge agent
-evals/manual/run_judge.py          Step 2: judge outputs
-```
-
-## Setup
-
-Install dependencies:
-
-```bash
-uv sync
-```
-
-Create `.env`:
-
-```bash
-OPENAI_API_KEY=your_openai_key
-OPENAI_MODEL=openai:gpt-5.4-mini
-SEC_USER_AGENT=investment-coach-bot/0.1 your-email@example.com
-TELEGRAM_BOT_TOKEN=your_telegram_bot_token
-```
-
-`SEC_USER_AGENT` should include a real contact email, because SEC asks
-automated clients to identify themselves.
-
-## Run The CLI
-
-Start the CLI with:
-
-```bash
-uv run investment-coach-bot
-```
-
-or:
-
-```bash
-make run
-```
-
-Try:
-
-```text
-What can you tell me about Reddit?
-Analyze NVDA fundamentals
-Should I buy Tesla now?
-Will RDDT go up this year?
-I have $10,000. Should I put it into Reddit?
-```
-
-Type:
-
-```text
-stop
-```
-
-to exit.
-
-The CLI prints tool calls, so you can see whether the agent is actually using
-SEC tools.
-
-## Run The Telegram Bot
-
-Set `TELEGRAM_BOT_TOKEN` in `.env`, then run:
-
-```bash
-uv run investment-coach-telegram-bot
-```
-
-Supported commands:
-
-```text
-/start
-/help
-/stop
-/reset
-```
-
-The Telegram bot keeps message history per chat and splits long responses into
-Telegram-safe chunks.
-
-## Run Tests
+## Tests and benchmarks
 
 Run the test suite:
 

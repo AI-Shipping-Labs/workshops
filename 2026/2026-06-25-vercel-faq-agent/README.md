@@ -1,12 +1,35 @@
-# Vercel FAQ Agent — Workshop
+# Vercel FAQ Agent
 
-[Follow the tutorial on AI Shipping Labs](https://aishippinglabs.com/workshops/vercel-faq-agent).
+[Follow the workshop on AI Shipping Labs](https://aishippinglabs.com/workshops/vercel-faq-agent).
 
 Building and deploying an FAQ agent on **Vercel**, ported from the Cloudflare
 Workers + Vectorize workshop. The workshop is split into progressive options,
 each a self-contained, separately-deployable app.
 
-## Options
+## Architecture
+
+Options 1–3 successively change agent orchestration and retrieval, while Option
+4 branches from the baseline to replace the backend with Python:
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="diagrams/overview-dark.svg">
+  <img alt="Four workshop options share the Next.js interface, Vercel deployment, and FAQ content while varying orchestration, retrieval, session storage, and backend runtime." src="diagrams/overview.svg">
+</picture>
+
+## Prerequisites
+
+Use Node.js with `npm` for the Next.js tracks. The Eve and Upstash folders pin Node.js 24. Install Python 3.12 or newer for the Python backend option. The selected option's guide lists the required model and storage credentials.
+
+- Next.js (App Router) deployed to Vercel
+- Vercel AI SDK v6
+- `gpt-5.4-mini` for chat, via the Vercel AI Gateway (or OpenAI direct — configurable)
+- DataTalks.Club Data Engineering Zoomcamp FAQ as the knowledge base
+
+## Run locally
+
+Start with the [MiniSearch option README](option-1-minisearch/README.md). It covers setup, starting the dev server, and deploying the baseline. Follow the other option READMEs when changing the stack.
+
+## Code overview
 
 | Option | Folder | Retrieval | Agent framework | Status |
 | ------ | ------ | --------- | --------------- | ------ |
@@ -19,21 +42,6 @@ Options 1–3 build on each other. **Option 4 is a variant of Option 1** that sw
 the TypeScript backend for **Python** (FastAPI) while keeping the Next.js frontend —
 for teams that prefer Python. Start in `option-1-minisearch/` — its README has
 setup, run, and deploy instructions.
-
-Options 1–3 successively change agent orchestration and retrieval, while Option
-4 branches from the baseline to replace the backend with Python:
-
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="diagrams/overview-dark.svg">
-  <img alt="Four workshop options share the Next.js interface, Vercel deployment, and FAQ content while varying orchestration, retrieval, session storage, and backend runtime." src="diagrams/overview.svg">
-</picture>
-
-## Common stack
-
-- Next.js (App Router) deployed to Vercel
-- Vercel AI SDK v6
-- `gpt-5.4-mini` for chat, via the Vercel AI Gateway (or OpenAI direct — configurable)
-- DataTalks.Club Data Engineering Zoomcamp FAQ as the knowledge base
 
 ## Stopping / tearing down
 

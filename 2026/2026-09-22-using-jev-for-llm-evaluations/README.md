@@ -1,6 +1,6 @@
 # Using Jev for LLM Evaluations
 
-[Follow the tutorial on AI Shipping Labs](https://aishippinglabs.com/workshops/jev-for-llm-evaluations).
+[Follow the workshop on AI Shipping Labs](https://aishippinglabs.com/events/66/jev-for-llm-evaluations).
 
 Workshop code for the AI Shipping Labs session "Using Jev for LLM
 Evaluations" on September 22, 2026.
@@ -11,18 +11,14 @@ set and scores every answer with three LLM judges that share the same three
 good/bad checks — answer correctness, instruction following, and trajectory
 optimality:
 
-- `evals/synthetic/run_judge.py` — the OpenAI baseline: `gpt-5.4-mini` with
-  structured outputs and written reasoning per check.
-- `evals/synthetic/run_jev_judge.py` — [Jev](https://openrouter.ai/typesafe/jev-1.13/api)
-  through OpenRouter's decisions API: one request per entry, typed `good`/`bad`
-  choices and probabilities, no generated prose.
-- `evals/synthetic/run_laya_judge.py` — [Laya](https://github.com/NandhaKishorM/laya)
-  running locally: the same request scored by an open-weights decision model,
-  no API key needed.
+## Architecture
 
-The check definitions, request bodies, reports, and CLI plumbing for the two
-typed-decision judges live in `evals/synthetic/judge_common.py`, so Jev and
-Laya stay in sync by construction.
+The same agent answers and tool calls go to all three judges, and each judge scores the same three good or bad checks.
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="diagrams/overview-dark.svg">
+  <img alt="The same agent answers and tool calls go to all three judges, and each judge scores the same three good or bad checks." src="diagrams/overview.svg">
+</picture>
 
 ## Prerequisites
 
@@ -36,14 +32,16 @@ OPENAI_API_KEY=sk-...
 OPENROUTER_API_KEY=your-openrouter-key
 ```
 
-## Setup
+## Run locally
+
+### Setup
 
 ```bash
 uv sync --locked
 cp env.example .env   # then put your keys in .env
 ```
 
-## Try the agent
+### Try the agent
 
 ```bash
 uv run python cli.py "How do I install Kafka?"
@@ -51,7 +49,33 @@ uv run python cli.py "How do I install Kafka?"
 
 Empty invocation starts a small REPL.
 
-## Evals
+## Code overview
+
+The workshop includes three judge implementations.
+
+- [`evals/synthetic/run_judge.py`](evals/synthetic/run_judge.py) — the OpenAI baseline: `gpt-5.4-mini` with
+  structured outputs and written reasoning per check.
+- [`evals/synthetic/run_jev_judge.py`](evals/synthetic/run_jev_judge.py) — [Jev](https://openrouter.ai/typesafe/jev-1.13/api)
+  through OpenRouter's decisions API: one request per entry, typed `good`/`bad`
+  choices and probabilities, no generated prose.
+- [`evals/synthetic/run_laya_judge.py`](evals/synthetic/run_laya_judge.py) — [Laya](https://github.com/NandhaKishorM/laya)
+  running locally: the same request scored by an open-weights decision model,
+  no API key needed.
+
+The check definitions, request bodies, reports, and CLI plumbing for the two
+typed-decision judges live in `evals/synthetic/judge_common.py`, so Jev and
+Laya stay in sync by construction.
+
+## Comparing judges
+
+Treat these as experimental model judgments. In a five-entry sample, Laya
+marked all 15 checks `good`, while both the OpenAI and Jev judges marked one
+answer incorrect. In a separate obvious-failure probe (wrong answer and no
+search calls), Laya marked correctness `bad` but still marked instruction
+following and trajectory `good`. Compare judge outputs against human-reviewed
+examples before using any of them as an automatic quality gate.
+
+## Tests and benchmarks
 
 Sample data is already in `evals/synthetic/data/` — `questions_sample.csv` is
 the gold-standard question set and `evals_run_sample.json` is a recorded agent
@@ -128,12 +152,3 @@ On CPU, the runner judges entries concurrently with up to six workers; use
 `--workers 1` to run serially. Most of the runtime is loading the
 421M-parameter checkpoint, so a GPU or a long-running model service pays off
 for larger runs.
-
-## Comparing judges
-
-Treat these as experimental model judgments. In a five-entry sample, Laya
-marked all 15 checks `good`, while both the OpenAI and Jev judges marked one
-answer incorrect. In a separate obvious-failure probe (wrong answer and no
-search calls), Laya marked correctness `bad` but still marked instruction
-following and trajectory `good`. Compare judge outputs against human-reviewed
-examples before using any of them as an automatic quality gate.

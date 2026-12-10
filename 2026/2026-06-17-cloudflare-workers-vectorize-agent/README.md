@@ -1,11 +1,8 @@
 # Cloudflare AI Agent Architecture Comparison
 
-[Follow the tutorial on AI Shipping Labs](https://aishippinglabs.com/workshops/cloudflare-workers-vectorize-agent).
+[Follow the workshop on AI Shipping Labs](https://aishippinglabs.com/workshops/cloudflare-workers-vectorize-agent).
 
-Published workshop:
-[AI-Shipping-Labs/workshops/2026/2026-06-17-cloudflare-workers-vectorize-agent](https://github.com/AI-Shipping-Labs/workshops/tree/main/2026/2026-06-17-cloudflare-workers-vectorize-agent)
-
-This repo is organized as two architecture tracks.
+Build an FAQ agent with Cloudflare Workers, Workers AI, and Vectorize. The workshop includes TypeScript and Python implementations and a separate local ingestion job.
 
 ## Architecture
 
@@ -17,6 +14,22 @@ FAQ separately:
   <source media="(prefers-color-scheme: dark)" srcset="diagrams/overview-dark.svg">
   <img alt="TypeScript and Python Workers share the same deployed UI, agent, Workers AI, and Vectorize architecture, while a local ingestion script embeds and uploads the FAQ separately." src="diagrams/overview.svg">
 </picture>
+
+## Prerequisites
+
+Install Node.js with `npm` for the TypeScript track. The full-stack guide covers the Cloudflare credentials for Workers AI and Vectorize. The Python track lists its own runtime requirements.
+
+## Run locally
+
+Start with the [TypeScript track's setup and run instructions](full-stack-cloudflare/README.md). For the Python implementation, use the [Python track's setup](python-cloudflare/README.md).
+
+## Code overview
+
+The workshop separates the implementation tracks.
+
+- [Full-stack Cloudflare](full-stack-cloudflare/) contains the TypeScript Worker and local ingestion app.
+- [Python Cloudflare](python-cloudflare/) contains the Python Worker implementation.
+- [Hybrid services](hybrid-services/) contains the notes for a split architecture.
 
 ## `full-stack-cloudflare`
 

@@ -1,17 +1,28 @@
-# Documentation Agent
+# Deploying an AI Agent with Docker, Cloud Run, and GitHub Actions
 
-A PydanticAI agent that answers questions about the [Evidently](https://github.com/evidentlyai/docs) documentation with RAG. It comes with a Streamlit chat UI, Logfire tracing and an evaluation pipeline.
+[Follow the workshop on AI Shipping Labs](https://aishippinglabs.com/events/78/deploying-the-evaluation-project-workshop).
 
-This is the AI Engineering Buildcamp code as of the end of module 6 (evaluation).
+Package a Streamlit documentation agent in Docker and deploy it to Google Cloud Run. The agent answers questions about [Evidently](https://github.com/evidentlyai/docs), sends traces to Logfire, and includes agent and judge tests.
 
-## Requirements
+## Architecture
+
+Every push to main runs pytest in GitHub Actions, builds a Docker image for Artifact Registry, and deploys a new Cloud Run revision.
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="diagrams/overview-dark.svg">
+  <img alt="Every push to main runs pytest in GitHub Actions, builds a Docker image for Artifact Registry, and deploys a new Cloud Run revision." src="diagrams/overview.svg">
+</picture>
+
+## Prerequisites
 
 - Python 3.13
 - [uv](https://docs.astral.sh/uv/)
 - An OpenAI API key (the agent uses `gpt-4o-mini`)
 - A Logfire write token
 
-## Setup
+## Run locally
+
+### Install and configure
 
 Install the dependencies:
 
@@ -24,13 +35,9 @@ Create a `.env` file in the project root:
 ```bash
 OPENAI_API_KEY=sk-...
 LOGFIRE_TOKEN=...
-# only needed for notebooks/logfire_data_export.ipynb
-LOGFIRE_READ_TOKEN=...
 ```
 
 `app.py` calls `logfire.configure()` at startup. Without `LOGFIRE_TOKEN` (or a local `logfire auth` login) it fails with "You are not logged into Logfire".
-
-## Running
 
 ### Streamlit chat UI
 
@@ -73,7 +80,25 @@ docker run -t --rm \
 
 Or `make docker-run`, which reads the keys from `.env`.
 
-### Google Cloud Run
+### First run
+
+On the first start the agent downloads the Evidently docs from GitHub, builds a search index and saves it to `.cache/documentation_tools.pkl`. Later starts load the cache. To rebuild the index, delete `.cache/documentation_tools.pkl`.
+
+## Code overview
+
+| Path | What it is |
+| --- | --- |
+| [`doc_agent.py`](doc_agent.py) | Agent config, system prompt, run helpers |
+| [`tools.py`](tools.py) | Docs download, search index, search tools |
+| [`models.py`](models.py) | Structured output (`RAGResponse`) |
+| [`app.py`](app.py) | Streamlit chat UI |
+| [`main.py`](main.py) | Command-line chat |
+| [`cost_tracker.py`](cost_tracker.py) | LLM cost tracking |
+| [`tests/`](tests/) | Agent and judge tests |
+| [Deployment guide](_docs/deployment.md) | Cloud Run and Artifact Registry setup |
+| [CI/CD guide](_docs/cicd.md) | GitHub Actions configuration |
+
+## Deploy to Cloud Run
 
 The app runs as the `buildcamp-app` service in project `dtcdev-click`, region `europe-west3`:
 https://buildcamp-app-685623962041.europe-west3.run.app
@@ -101,11 +126,7 @@ gcloud run deploy buildcamp-app \
 
 Streamlit needs WebSockets and keeps sessions in memory, so the service uses session affinity and a 60-minute request timeout. The URL is public, and `--max-instances 1` caps OpenAI spend. The container's disk does not persist, so each new instance rebuilds the docs index on its first request.
 
-### First run
-
-On the first start the agent downloads the Evidently docs from GitHub, builds a search index and saves it to `.cache/documentation_tools.pkl`. Later starts load the cache. To rebuild the index, delete `.cache/documentation_tools.pkl`.
-
-## Tests
+## Tests and benchmarks
 
 ```bash
 make tests        # all tests
@@ -113,32 +134,3 @@ make tests-judge  # LLM-judge tests, 4 workers in parallel
 ```
 
 The tests call the OpenAI API, so they need `OPENAI_API_KEY`.
-
-## Evaluations
-
-See [evals/README.md](evals/README.md). In short:
-
-```bash
-# Manual (human-labeled) evaluation
-uv run python -m evals.manual.run --limit 5
-uv run streamlit run evals/manual/app.py
-
-# Synthetic evaluation
-uv run python -m evals.synthetic.run --limit 10
-uv run streamlit run evals/synthetic/app.py
-```
-
-## Project layout
-
-| Path | What it is |
-| --- | --- |
-| `doc_agent.py` | Agent config, system prompt, run helpers |
-| `tools.py` | Docs download, search index, search tools |
-| `models.py` | Structured output (`RAGResponse`) |
-| `app.py` | Streamlit chat UI |
-| `main.py` | Command-line chat |
-| `cost_tracker.py` | LLM cost tracking |
-| `evals/` | Manual and synthetic evaluations, LLM judges |
-| `tests/` | Agent and judge tests |
-| `trace_replay/` | Converts Logfire traces back into agent messages |
-| `notebooks/` | Logfire data export |

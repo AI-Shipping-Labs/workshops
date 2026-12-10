@@ -1,10 +1,10 @@
 # End-to-End Agent Deployment
 
-[Follow the tutorial on AI Shipping Labs](https://aishippinglabs.com/workshops/end-to-end-agent-deployment).
+[Follow the workshop on AI Shipping Labs](https://aishippinglabs.com/workshops/end-to-end-agent-deployment).
 
-We use this directory for the workshop code from the AI Shipping Labs session "End-to-End Agent Deployment" on April 28, 2026.
+Build and run a FastAPI FAQ agent that searches locally and streams its answers to a Vite frontend.
 
-## Overview
+## Architecture
 
 FastAPI streams results to the browser while the application's agent loop
 exchanges model messages with OpenAI and executes FAQ searches locally:
@@ -18,26 +18,36 @@ exchanges model messages with OpenAI and executes FAQ searches locally:
 
 Install or configure these prerequisites:
 
-- Python 3.13+
+- Python 3.14 and `uv`
 - OpenAI API key
 - Docker if you want to build the container image
 
-## Code Overview
+## Run locally
+
+Start the local backend with:
+
+```bash
+uv sync --locked
+export OPENAI_API_KEY=sk-...
+uv run uvicorn app:app --reload
+```
+
+## Code overview
 
 We use these files to run the app:
 
-- `app.py`: application entry point. On startup it initializes the FAQ search index and creates a shared `AsyncOpenAI` client. It exposes:
+- [`app.py`](app.py): application entry point. On startup it initializes the FAQ search index and creates a shared `AsyncOpenAI` client. It exposes:
   - `GET /health` for a basic health check
   - `POST /ask` for a non-streaming JSON response
   - `POST /ask/stream` for a streaming SSE response
-- `agent.py`: core agent loop. It sends the user question plus system instructions to the OpenAI Responses API, streams text deltas back through a renderer, inspects the model output for function calls, executes the `search` tool when requested, appends tool results back into message history, and repeats for up to 5 iterations.
-- `search.py`: FAQ retrieval layer. It downloads the Data Engineering Zoomcamp FAQ JSON, builds an in-memory `minsearch` index over `question`, `answer`, and `section`, and exposes both the Python `search()` function and the tool schema shown to the model.
-- `renderer.py`: output adapters. `CollectingRenderer` accumulates streamed tokens plus tool call metadata so `/ask` can return one final JSON object. `SSEQueueRenderer` converts events into Server-Sent Events so `/ask/stream` can update the UI live.
-- `schemas.py`: Pydantic API models. `AskRequest` validates the incoming question, while `AskResponse` and `ToolCall` define the structured response format for the non-streaming endpoint.
-- `frontend/`: frontend source code. `main.js` posts a question to `/ask/stream`, parses incoming SSE chunks manually, renders assistant tokens as they arrive, and shows tool calls and tool results in expandable blocks. `index.html` provides the shell, and `style.css` defines the simple chat-style layout.
-- `notebook.ipynb`: notebook version of the workshop code for exploring the same agent flow interactively.
-- `Dockerfile`: production-style build. It first builds the frontend with Vite, then copies the generated frontend bundle into `./static` in the Python image, installs backend dependencies with `uv`, and starts `uvicorn`.
-- `Makefile`: convenience commands for local backend runs, frontend dev mode, and Docker build/run.
+- [`agent.py`](agent.py): core agent loop. It sends the user question plus system instructions to the OpenAI Responses API, streams text deltas back through a renderer, inspects the model output for function calls, executes the `search` tool when requested, appends tool results back into message history, and repeats for up to 5 iterations.
+- [`search.py`](search.py): FAQ retrieval layer. It downloads the Data Engineering Zoomcamp FAQ JSON, builds an in-memory `minsearch` index over `question`, `answer`, and `section`, and exposes both the Python `search()` function and the tool schema shown to the model.
+- [`renderer.py`](renderer.py): output adapters. `CollectingRenderer` accumulates streamed tokens plus tool call metadata so `/ask` can return one final JSON object. `SSEQueueRenderer` converts events into Server-Sent Events so `/ask/stream` can update the UI live.
+- [`schemas.py`](schemas.py): Pydantic API models. `AskRequest` validates the incoming question, while `AskResponse` and `ToolCall` define the structured response format for the non-streaming endpoint.
+- [`frontend/`](frontend/): frontend source code. `main.js` posts a question to `/ask/stream`, parses incoming SSE chunks manually, renders assistant tokens as they arrive, and shows tool calls and tool results in expandable blocks. `index.html` provides the shell, and `style.css` defines the simple chat-style layout.
+- [`notebook.ipynb`](notebook.ipynb): notebook version of the workshop code for exploring the same agent flow interactively.
+- [`Dockerfile`](Dockerfile): production-style build. It first builds the frontend with Vite, then copies the generated frontend bundle into `./static` in the Python image, installs backend dependencies with `uv`, and starts `uvicorn`.
+- [`Makefile`](Makefile): convenience commands for local backend runs, frontend dev mode, and Docker build/run.
 
 ## Request Flow
 
@@ -59,16 +69,6 @@ These paths differ between local development and the container build:
 - In development, the frontend source lives in `frontend/` and can be run with Vite.
 - In the container build, Vite outputs compiled assets into `dist/`, and the Dockerfile copies that bundle into `static/`.
 - `app.py` serves the frontend only when the `static/` directory exists, which is the production/container path.
-
-## Running Locally
-
-Start the local backend with:
-
-```bash
-uv sync --locked
-export OPENAI_API_KEY=sk-...
-uv run fastapi dev app.py
-```
 
 ## CI/CD
 

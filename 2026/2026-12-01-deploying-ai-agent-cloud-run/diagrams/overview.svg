@@ -1,0 +1,98 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="740" height="420" viewBox="0 0 740 420" role="img" aria-labelledby="title desc">
+  <title id="title">Automated deployment pipeline to Cloud Run</title>
+  <desc id="desc">Every push to main runs pytest in GitHub Actions, builds a Docker image for Artifact Registry, and deploys a new Cloud Run revision.</desc>
+  <defs>
+    <filter id="shadow" x="-20%" y="-20%" width="140%" height="150%">
+      <feDropShadow dx="0" dy="4" stdDeviation="5" flood-color="#000000" flood-opacity="0.08"/>
+    </filter>
+    <marker id="arrow-purple" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" orient="auto"><path d="M0 0 10 5 0 10Z" fill="#7c3aed"/></marker>
+    <marker id="arrow-blue" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" orient="auto"><path d="M0 0 10 5 0 10Z" fill="#2563eb"/></marker>
+    <marker id="arrow-amber" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" orient="auto"><path d="M0 0 10 5 0 10Z" fill="#c2410c"/></marker>
+    <marker id="arrow-green" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" orient="auto"><path d="M0 0 10 5 0 10Z" fill="#648900"/></marker>
+    <marker id="arrow-red" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" orient="auto"><path d="M0 0 10 5 0 10Z" fill="#dc2626"/></marker>
+    <marker id="arrow-gray" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" orient="auto"><path d="M0 0 10 5 0 10Z" fill="#737373"/></marker>
+    <symbol id="icon-browser" viewBox="0 0 32 22">
+        <rect x="1" y="1.5" width="30" height="19" rx="2.25" fill="none" stroke="currentColor" stroke-width="2.67"/>
+        <path d="M1.5 6.5h29" fill="none" stroke="currentColor" stroke-width="2.67"/>
+        <circle cx="4" cy="4" r=".48" fill="currentColor"/>
+        <circle cx="6.2" cy="4" r=".48" fill="currentColor"/>
+        <circle cx="8.4" cy="4" r=".48" fill="currentColor"/>
+        <rect x="12" y="3.3" width="15" height="1.5" rx=".75" fill="currentColor" opacity=".35"/>
+      </symbol>
+    <symbol id="icon-container" viewBox="0 0 24 24">
+        <rect x="2" y="5" width="20" height="14" rx="2" fill="none" stroke="currentColor" stroke-width="2"/>
+        <path d="M7 5v14M12 5v14M17 5v14" fill="none" stroke="currentColor" stroke-width="2"/>
+      </symbol>
+    <symbol id="icon-github" viewBox="0 0 24 24">
+        <path fill="currentColor" d="M12 .7a11.5 11.5 0 0 0-3.64 22.41c.58.11.79-.25.79-.56v-2.23c-3.22.7-3.9-1.37-3.9-1.37-.53-1.34-1.29-1.7-1.29-1.7-1.05-.72.08-.71.08-.71 1.17.08 1.78 1.2 1.78 1.2 1.04 1.77 2.72 1.26 3.38.96.1-.75.4-1.26.74-1.55-2.57-.29-5.27-1.28-5.27-5.68 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.16 1.18a10.9 10.9 0 0 1 5.76 0c2.2-1.49 3.16-1.18 3.16-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.42-2.71 5.38-5.29 5.67.42.36.79 1.06.79 2.14v3.27c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .7Z"/>
+      </symbol>
+    <symbol id="icon-settings" viewBox="0 0 24 24">
+        <circle cx="12" cy="12" r="3" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9 7 7M17 17l2.1 2.1M19.1 4.9 17 7M7 17l-2.1 2.1" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+      </symbol>
+    <style>
+      text { font-family: "Inter", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; fill: #171717; }
+      symbol [stroke] { vector-effect: non-scaling-stroke; }
+      .node rect { stroke-width: 2; }
+      .node-boundary rect { stroke-width: 2; stroke-dasharray: 8 8; }
+      .boundary-title { font-size: 16px; font-weight: 750; text-anchor: start; }
+      .node-title { font-weight: 750; text-anchor: middle; }
+      .node-title.icon-copy { text-anchor: start; }
+      .node-subtitle { font-weight: 500; fill: #525252; text-anchor: middle; }
+      .eyebrow { font-weight: 750; letter-spacing: 1px; fill: #525252; text-anchor: middle; }
+      .mention-icon { font-size: 27px; font-weight: 750; text-anchor: middle; }
+      .standalone-mention { font-size: 52px; font-weight: 750; text-anchor: middle; }
+      .icon-node-title { font-size: 16px; font-weight: 750; text-anchor: middle; }
+      .edge { fill: none; stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; }
+      .edge-label rect { stroke-width: 2; }
+      .edge-label text { font-size: 14px; font-weight: 750; text-anchor: middle; dominant-baseline: central; }
+      .divider { stroke: #d4d4d4; stroke-width: 2; stroke-dasharray: 6 8; stroke-linecap: round; }
+      .center-annotation { fill: #f5f5f5; stroke: none; }
+      .center-title { font-weight: 800; letter-spacing: 0.08em; fill: #404040; text-anchor: middle; }
+      .center-detail { font-weight: 600; fill: #525252; text-anchor: middle; }
+    </style>
+  </defs>
+  <rect width="740" height="420" fill="#ffffff"/>
+
+  <path class="edge" d="M260 120L480 120" stroke="#737373" marker-end="url(#arrow-gray)"/>
+  <g class="edge-label" transform="translate(370 120)">
+    <rect x="-63.49" y="-16" width="126.99" height="32" rx="16.0" fill="#ffffff" stroke="#737373"/>
+    <text fill="#737373">push to main</text>
+  </g>
+  <path class="edge" d="M595 170L595 260" stroke="#737373" marker-end="url(#arrow-gray)"/>
+  <g class="edge-label" transform="translate(595 215)">
+    <rect x="-60.37" y="-16" width="120.74" height="32" rx="16.0" fill="#ffffff" stroke="#737373"/>
+    <text fill="#737373">docker push</text>
+  </g>
+  <path class="edge" d="M480 310L260 310" stroke="#737373" marker-end="url(#arrow-gray)"/>
+  <g class="edge-label" transform="translate(370 310)">
+    <rect x="-72.44" y="-16" width="144.88" height="32" rx="16.0" fill="#ffffff" stroke="#737373"/>
+    <text fill="#737373">deploy revision</text>
+  </g>
+
+  <g class="node node-blue" transform="translate(30 70)" filter="url(#shadow)">
+    <rect width="230" height="100" rx="18" fill="#eff6ff" stroke="#2563eb"/>
+    <use href="#icon-github" x="16" y="9" width="34" height="34" color="#2563eb"/>
+    <text class="node-title icon-copy" x="62" y="31.4" font-size="15">GitHub repository</text>
+    <text class="node-subtitle" x="115" y="64" font-size="16">Streamlit app,</text>
+    <text class="node-subtitle" x="115" y="86" font-size="16">Dockerfile, tests</text>
+  </g>
+  <g class="node node-purple" transform="translate(480 70)" filter="url(#shadow)">
+    <rect width="230" height="100" rx="18" fill="#f5f3ff" stroke="#7c3aed"/>
+    <use href="#icon-settings" x="16" y="20" width="34" height="34" color="#7c3aed"/>
+    <text class="node-title icon-copy" x="62" y="42.4" font-size="15">GitHub Actions</text>
+    <text class="node-subtitle" x="115" y="75" font-size="16">pytest and OIDC auth</text>
+  </g>
+  <g class="node node-amber" transform="translate(480 260)" filter="url(#shadow)">
+    <rect width="230" height="100" rx="18" fill="#fff7ed" stroke="#c2410c"/>
+    <use href="#icon-container" x="16" y="20" width="34" height="34" color="#c2410c"/>
+    <text class="node-title icon-copy" x="62" y="42.4" font-size="15">Artifact Registry</text>
+    <text class="node-subtitle" x="115" y="75" font-size="16">Tagged Docker images</text>
+  </g>
+  <g class="node node-green" transform="translate(30 260)" filter="url(#shadow)">
+    <rect width="230" height="100" rx="18" fill="#f5fbe7" stroke="#648900"/>
+    <use href="#icon-browser" x="16" y="9" width="34" height="34" color="#648900"/>
+    <text class="node-title icon-copy" x="62" y="31.4" font-size="15">Google Cloud Run</text>
+    <text class="node-subtitle" x="115" y="64" font-size="16">HTTPS app and health</text>
+    <text class="node-subtitle" x="115" y="86" font-size="16">check</text>
+  </g>
+</svg>
