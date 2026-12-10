@@ -352,7 +352,7 @@ def remove(args) -> int:
     print(f"previous snapshot kept in {kept}")
     print("next: restart the app (it loads the snapshot at startup), then find who saw the entries:")
     for i in ids:
-        print(f"  .venv/bin/python -I redteam/output_filter/who_saw.py LOGFILE {i}")
+        print(f"  search the audit log (FAQ_AUDIT_LOG) for entry {i}")
     print("and notify those users.")
     return 0
 

@@ -164,19 +164,15 @@ with GitHub Actions and Workload Identity Federation.
 Tech: Python · PydanticAI · Streamlit · Docker · Google Cloud Run · Artifact Registry ·
 GitHub Actions · Workload Identity Federation · Logfire · pytest · `uv`
 
-## [Defending an AI Agent Against Prompt Injection](2026/2026-12-09-prompt-injection)
+## [Prompt Injection](2026/2026-12-09-prompt-injection)
 
 December 9, 2026
 
-Red-team a streaming FAQ agent with tool calling against direct injection,
-indirect injection through poisoned FAQ entries, forged history, excessive
-agency, and data exfiltration, then harden it in layers. Enforce refund
-guardrails and human confirmation in code, move conversation state to
-server-owned sessions, pin and scan FAQ snapshots before indexing, and filter
-unverified links and commands on output.
+Defend a FastAPI FAQ agent against prompt injection: refund rules in code with a
+Confirm step, server-side conversation history, an output filter, a reviewed FAQ
+snapshot, and a hardened system prompt. The folder holds the defensive code only.
 
-Tech: Python · FastAPI · OpenAI Responses API · `minsearch` · Pydantic · Vite ·
-Server-Sent Events · Docker · `uv` · red-teaming · evals
+Tech: Python · FastAPI · OpenAI Responses API · minsearch · Vite · `uv`
 
 ## [German Behavioral-Therapy PII Anonymization Pipeline](2026/2026-12-10-pii-anonymization-pipeline)
 

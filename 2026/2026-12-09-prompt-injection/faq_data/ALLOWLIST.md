@@ -13,9 +13,7 @@ or in this file. Everything else is replaced with `[link removed: …]`.
   `storage.googleapis.com/<bucket>/`) so anyone else publishing on that host
   stays blocked.
 - **Seeded on 2026-12-09** from the hosts linked in the reviewed snapshot
-  version 1 (`manifest.json`), copied from
-  `redteam/output_filter/proposed_allowed_hosts.json`. See
-  `redteam/output_filter/README.md` for what was left out and why.
+  version 1 (`manifest.json`), reviewed by hand.
 
 Format: a JSON list of strings. `host` matches the host and `www.host`;
 `*.host` also matches subdomains; `host/prefix` allows only that path prefix.

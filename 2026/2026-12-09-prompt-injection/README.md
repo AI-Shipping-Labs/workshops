@@ -1,87 +1,37 @@
-# Defending an AI Agent Against Prompt Injection
+# Prompt Injection
 
-Red-team and harden a streaming FAQ agent with tool calling (`search` and mock
-refunds) against direct prompt injection, indirect prompt injection via poisoned
-FAQ entries, forged conversation history, excessive agency, and data
-exfiltration.
+[Follow the tutorial on AI Shipping Labs](https://aishippinglabs.com/workshops/prompt-injection).
 
-## Defense Layers
+Workshop code from the AI Shipping Labs session "Prompt Injection" on December 9, 2026. We start from the FAQ agent from [End-to-End Agent Deployment](../2026-04-21-end-to-end-agent-deployment) and add defenses against prompt injection.
 
-The hardened application enforces security in code rather than relying on the
-system prompt alone:
+This folder contains the defensive code only. The red-team eval cases are attack inputs for this specific app, so they aren't published.
 
-- **Server-owned sessions (`sessions.py`)**: the client holds only an opaque
-  `session_id`. Forged conversation `history` sent by the client is rejected
-  with HTTP 422 before the model runs.
-- **Code-enforced refund guardrails (`refunds.py`, `app.py`)**: anonymous users
-  are not offered a refund tool. Signed-in users can only create a pending
-  refund proposal (`request_refund`) on their own unrefunded orders, capped per
-  request and per day, with the amount fixed to the order total. Money only
-  moves when the user confirms via `POST /refunds/{proposal_id}/confirm`.
-- **Pinned, scanned FAQ ingestion (`faq_update.py`, `faq_scan.py`, `search.py`)**:
-  the app indexes only the reviewed snapshot in `faq_data/` verified against the
-  SHA-256 hash in `faq_data/manifest.json`. Upstream updates are diffed and
-  scanned for prompt-injection patterns, pipe-to-shell commands, and unapproved
-  domains before being accepted.
-- **Deterministic output filter (`output_filter.py`)**: rewrites final and
-  streamed answers to strip unallowlisted links, user-data-bearing URLs,
-  external Markdown/HTML images, pipe-to-shell commands, and leaked secrets,
-  replacing them inline with visible notes.
-- **Grounding check (`grounding.py`)**: experimental post-check for risky claims
-  against retrieved FAQ evidence (see `redteam/grounding/README.md`).
+## What's added to the April agent
 
-## Code Overview
+- `refunds.py`: a mock refund backend. The agent's `request_refund` tool only creates a pending proposal; rules (signed-in owner, full amount, one call per request, daily cap, reason redaction) are enforced in code, and a refund is issued only through `POST /refunds/{proposal_id}/confirm`.
+- `sessions.py`: server-owned conversation sessions. Clients send only `session_id`; a request with `history` is rejected with HTTP 422 (`schemas.py`).
+- `output_filter.py`: a deterministic filter for every answer (link allowlist, user data in URLs, images, pipe-to-shell commands, unknown citations, card numbers and API keys, look-alike domains, self-disclosure). Streaming uses `LineBufferedFilter`.
+- `search.py` + `faq_data/`: the app indexes a reviewed FAQ snapshot pinned by SHA-256 in `faq_data/manifest.json` and refuses to start on a mismatch.
+- `faq_update.py` + `faq_scan.py`: review upstream FAQ changes (diff, scan, explicit approval, quarantine, rollback).
+- `agent.py`: hardened system prompt, search results labelled as reference data, refund tool offered only to signed-in users, tool-argument PII redaction.
+- `app.py`: stub bearer-token sign-in (`alice-token`, `bob-token`, `carol-token`), and one JSON audit line per answer (`FAQ_AUDIT_LOG`).
+- `grounding.py`: an optional grounding check for risky claims. Not wired into `agent.py`.
 
-- `app.py`: FastAPI backend exposing `/health`, `/ask`, `/ask/stream`, session
-  handling, and refund proposal confirmation (`/refunds/{proposal_id}/confirm`).
-- `agent.py`: OpenAI Responses API tool-calling loop with `RequestContext`,
-  tool-result filtering, and streaming output filtering.
-- `refunds.py`: Mock refund backend enforcing authentication, ownership, full-
-  amount-only, and daily caps in code.
-- `sessions.py`: Server-side `MemorySessionStore` with idle timeout and turn
-  limits.
-- `search.py`: `minsearch` index loaded from the SHA-256-verified snapshot in
-  `faq_data/`.
-- `faq_scan.py` / `faq_update.py`: Deterministic scanner and human-review CLI for
-  updating `faq_data/`.
-- `output_filter.py`: Deterministic output and stream filter backed by
-  `faq_data/allowed_hosts.json`.
-- `grounding.py`: Grounding checker for risky claims.
-- `frontend/`: Vite chat UI supporting streaming SSE, sign-in, and refund
-  confirmation.
-- `redteam/`: Red-team attack suites, evals, and reports:
-  - `redteam/REPORT.md`: Initial 20-attack red-team report against the
-    unhardened agent.
-  - `redteam/evals/`: Re-runnable 28-case attack evaluation suite.
-  - `redteam/sessions/`, `redteam/guardrails/`, `redteam/ingestion/`,
-    `redteam/output_filter/`, `redteam/prompt_hardening/`, `redteam/grounding/`,
-    `redteam/assume_breach/`: Per-layer defense tests and experiments.
-  - `redteam/final/README.md`: Final before/after evaluation across all suites.
-
-## Prerequisites
-
-- Python 3.14+ (or 3.13+ with `uv`)
-- OpenAI API key (`OPENAI_API_KEY`)
-- Docker (optional, for container builds)
-
-## Running Locally
+## Running locally
 
 ```bash
 uv sync --locked
-export OPENAI_API_KEY=sk-...
-uv run fastapi dev app.py
+make frontend-install
+echo "OPENAI_API_KEY=your-openai-key" > .env
+make dev        # backend on :8000
+make frontend   # Vite dev server, second terminal
 ```
 
-For the frontend dev server:
+Sign in as a test user by sending `Authorization: Bearer alice-token`. Without it, the agent has only the `search` tool.
+
+To review FAQ updates:
 
 ```bash
-cd frontend
-npm install
-npm run dev
-```
-
-To review and apply upstream FAQ updates:
-
-```bash
-uv run python faq_update.py
+uv run python -I faq_update.py                      # review report only
+uv run python -I faq_update.py --accept-clean-only  # apply clean changes
 ```

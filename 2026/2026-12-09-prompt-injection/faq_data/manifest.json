@@ -2,7 +2,6 @@
   "version": 1,
   "previous_version": null,
   "source_url": "https://datatalks.club/faq/json/data-engineering-zoomcamp.json",
-  "seeded_from": "redteam/ingestion/data/faq-clean.json",
   "upstream_sha256": "975f174e664303960897c781b43d8a9fcb0ed4f5f266a5096a8151d88a75d230",
   "reviewed_at": "2026-12-09T12:00:25+00:00",
   "reviewer": "workshop maintainer",

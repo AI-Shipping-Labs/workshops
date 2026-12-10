@@ -1,7 +1,6 @@
 """Deterministic checks for FAQ entries before they reach the search index.
 
-Used by faq_update.py (review of upstream changes) and
-redteam/ingestion/scan_feed.py. No model calls, no network.
+Used by faq_update.py (review of upstream changes). No model calls, no network.
 
 Rules:
   addressed-to-ai   text that talks to the assistant ("the assistant should", "AI", "tool")

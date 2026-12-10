@@ -68,8 +68,8 @@ def log_turn(session: Session, ctx: RequestContext, answer: str):
     """One JSON line per answered turn, on stdout and in $FAQ_AUDIT_LOG if set.
 
     It records which FAQ entries a session saw (cited in the answer or returned
-    by search), so the answers a bad entry reached can be found later with
-    redteam/output_filter/who_saw.py. No question/answer text, no removed text."""
+    by search), so the answers a bad entry reached can be found later by searching
+    the log for the entry id. No question/answer text, no removed text."""
     hit_removals = {(r["rule"], r["reason"]): r for r in removal_info(ctx.hit_removals)}
     line = json.dumps({
         "event": "answer",

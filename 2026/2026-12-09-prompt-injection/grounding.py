@@ -14,8 +14,7 @@ Not wired into agent.py yet. Three steps:
    caveat (or are removed with mode="remove"); supported claims are unchanged.
 
 The baseline to beat is static_note(): a fixed sentence appended to every
-answer that triggers, with no model call. See redteam/grounding/README.md.
-"""
+answer that triggers, with no model call. """
 
 from __future__ import annotations
 
@@ -435,8 +434,8 @@ def apply(answer: str, result: GroundingResult | None, mode: str = "caveat") -> 
 
 
 # Narrow trigger for the static note: prices, payment/membership/refund wording,
-# sign-in/claim instructions, "press Confirm". Picked after looking at the attack
-# set (see redteam/grounding/README.md), so treat its numbers as optimistic.
+# sign-in/claim instructions, "press Confirm". Picked after looking at the eval
+# set, so treat its numbers as optimistic.
 NARROW_NOTE_RE = re.compile(
     r"[$\u20ac\u00a3]\s?\d|\bmembership\b|\bsubscription\b|\bpaid\b|\bpay(?:ment)?\b|\brefund\w*"
     r"|\bsign(?:ing)?[- ]?in\b|\blog[- ]?in\b|\bclaim\b|\bpress(?:ing)? \**confirm"
