@@ -8,7 +8,7 @@ from pathlib import Path
 from presidio_analyzer import AnalyzerEngine
 from presidio_analyzer.nlp_engine import NlpEngineProvider
 
-from src.german_rules import Span, detect_german_regex
+from .german_rules import Span, detect_german_regex
 
 PRESIDIO_LABEL_MAP = {
     "PERSON": "PERSON",

@@ -65,9 +65,9 @@ Evaluated on 15 synthetic German behavioral-therapy STT utterances ([data/therap
 
 ## Project Structure
 
-- `src/german_rules.py` — Deterministic German regex recognizers (IBAN, phone, spoken digits, email, eGK ID, numeric/spoken dates, PLZ, `@handles`, profile URLs, German nationalities/demonyms)
-- `src/detectors.py` — `GlinerPiiDetector` (sentence-chunked, German denylist, relationship-prefix trimming, comma-location splitting) plus Presidio+spaCy and Piiranha baselines
-- `src/proxy.py` — Stateful `SessionPIIProxy` with canonical normalization, alias linking, vault-assisted recall boost, streaming swap-back, and `clear_vault()`
+- `src/pii_anonymization/german_rules.py` — Deterministic German regex recognizers (IBAN, phone, spoken digits, email, eGK ID, numeric/spoken dates, PLZ, `@handles`, profile URLs, German nationalities/demonyms)
+- `src/pii_anonymization/detectors.py` — `GlinerPiiDetector` (sentence-chunked, German denylist, relationship-prefix trimming, comma-location splitting) plus Presidio+spaCy and Piiranha baselines
+- `src/pii_anonymization/proxy.py` — Stateful `SessionPIIProxy` with canonical normalization, alias linking, vault-assisted recall boost, streaming swap-back, and `clear_vault()`
 - `data/therapy_de_stt.json` — 15 synthetic German therapy STT benchmark cases
 - `tests/test_multiturn_consistency.py` — 12 multi-turn consistency evaluation tests
 - `benchmark.py` — Side-by-side CPU benchmark across Presidio+spaCy, GLiNER, and Piiranha
@@ -77,6 +77,8 @@ Evaluated on 15 synthetic German behavioral-therapy STT utterances ([data/therap
 ---
 
 ## Setup & Usage
+
+Run these commands from the workshop directory. `uv sync` installs the `pii_anonymization` package from `src/pii_anonymization/`.
 
 ```bash
 uv sync
@@ -91,7 +93,7 @@ uv pip install https://github.com/explosion/spacy-models/releases/download/de_co
 ### Run the 12 Multi-Turn Consistency Tests
 
 ```bash
-PYTHONPATH=. uv run --with pytest pytest -v tests/test_multiturn_consistency.py
+uv run --with pytest pytest -v tests/test_multiturn_consistency.py
 ```
 
 ### Run Benchmarks & Stress Tests

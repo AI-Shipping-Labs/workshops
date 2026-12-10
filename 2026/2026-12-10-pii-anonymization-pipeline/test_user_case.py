@@ -5,8 +5,8 @@ from __future__ import annotations
 import time
 from rich.console import Console
 
-from src.detectors import GlinerPiiDetector, PiiranhaDetector, PresidioSpacyDetector
-from src.proxy import SessionPIIProxy
+from pii_anonymization.detectors import GlinerPiiDetector, PiiranhaDetector, PresidioSpacyDetector
+from pii_anonymization.proxy import SessionPIIProxy
 
 console = Console()
 

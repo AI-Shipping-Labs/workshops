@@ -8,8 +8,8 @@ import time
 from rich.console import Console
 from rich.table import Table
 
-from src.detectors import GlinerPiiDetector
-from src.proxy import SessionPIIProxy, merge_spans
+from pii_anonymization.detectors import GlinerPiiDetector
+from pii_anonymization.proxy import SessionPIIProxy, merge_spans
 
 console = Console()
 

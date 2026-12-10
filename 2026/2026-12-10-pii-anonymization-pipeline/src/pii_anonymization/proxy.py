@@ -5,7 +5,7 @@ from __future__ import annotations
 import re
 from collections.abc import Callable, Iterable, Iterator
 
-from src.german_rules import Span
+from .german_rules import Span
 
 ENTITY_TO_TAG = {
     "PERSON": "PERSON",

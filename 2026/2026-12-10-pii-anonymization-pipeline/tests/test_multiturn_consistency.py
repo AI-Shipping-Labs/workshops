@@ -4,8 +4,8 @@ from __future__ import annotations
 
 import pytest
 
-from src.detectors import GlinerPiiDetector
-from src.proxy import SessionPIIProxy
+from pii_anonymization.detectors import GlinerPiiDetector
+from pii_anonymization.proxy import SessionPIIProxy
 
 
 @pytest.fixture(scope="module")

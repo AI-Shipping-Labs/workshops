@@ -10,9 +10,9 @@ from pathlib import Path
 from rich.console import Console
 from rich.table import Table
 
-from src.detectors import GlinerPiiDetector, PiiranhaDetector, PresidioSpacyDetector
-from src.german_rules import Span
-from src.proxy import SessionPIIProxy, merge_spans
+from pii_anonymization.detectors import GlinerPiiDetector, PiiranhaDetector, PresidioSpacyDetector
+from pii_anonymization.german_rules import Span
+from pii_anonymization.proxy import SessionPIIProxy, merge_spans
 
 console = Console()
 

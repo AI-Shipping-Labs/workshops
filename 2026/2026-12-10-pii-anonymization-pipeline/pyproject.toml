@@ -1,5 +1,5 @@
 [project]
-name = "pii-anonymysation"
+name = "pii-anonymization"
 version = "0.1.0"
 description = "Add your description here"
 authors = [
@@ -20,7 +20,7 @@ dependencies = [
 ]
 
 [project.scripts]
-pii-anonymysation = "pii_anonymysation:main"
+pii-anonymysation = "pii_anonymization:main"
 
 [build-system]
 requires = ["uv_build>=0.13.6,<0.14.0"]
