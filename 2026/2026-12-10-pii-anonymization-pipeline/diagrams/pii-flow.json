@@ -1,0 +1,118 @@
+{
+  "title": "PII redaction and reply restoration",
+  "description": "Only redacted text reaches OpenAI or the eval exporter, and the reply rehydrator looks up original values in the session vault.",
+  "style": "asl-light",
+  "canvas": {
+    "width": 720,
+    "height": 602
+  },
+  "layout": {
+    "type": "manual",
+    "card_width": 210,
+    "card_height": 94
+  },
+  "nodes": [
+    {
+      "id": "speech",
+      "title": "Speech input",
+      "subtitle": "German text",
+      "icon": "message",
+      "color": "blue",
+      "x": 255,
+      "y": 28
+    },
+    {
+      "id": "proxy",
+      "title": "PII proxy",
+      "subtitle": "Regex, GLiNER, denylist",
+      "icon": "shield",
+      "color": "amber",
+      "x": 255,
+      "y": 156
+    },
+    {
+      "id": "model",
+      "title": "OpenAI API",
+      "subtitle": "Receives redacted text",
+      "icon": "openai",
+      "color": "purple",
+      "x": 25,
+      "y": 320
+    },
+    {
+      "id": "vault",
+      "title": "Session vault",
+      "subtitle": "Original values in RAM",
+      "icon": "volume",
+      "color": "green",
+      "x": 255,
+      "y": 320
+    },
+    {
+      "id": "export",
+      "title": "Eval exporter",
+      "subtitle": "Clears the vault",
+      "icon": "settings",
+      "color": "amber",
+      "x": 485,
+      "y": 320
+    },
+    {
+      "id": "reply",
+      "title": "Rehydrator",
+      "subtitle": "Restores the streamed reply",
+      "icon": "message",
+      "color": "purple",
+      "x": 25,
+      "y": 480
+    },
+    {
+      "id": "logs",
+      "title": "Eval logs",
+      "subtitle": "Redacted transcript",
+      "icon": "database",
+      "color": "green",
+      "x": 485,
+      "y": 480
+    }
+  ],
+  "edges": [
+    {
+      "from": "speech",
+      "to": "proxy"
+    },
+    {
+      "from": "proxy",
+      "to": "model",
+      "route": "orthogonal",
+      "from_anchor": "left",
+      "to_anchor": "top"
+    },
+    {
+      "from": "proxy",
+      "to": "vault"
+    },
+    {
+      "from": "proxy",
+      "to": "export",
+      "route": "orthogonal",
+      "from_anchor": "right",
+      "to_anchor": "top"
+    },
+    {
+      "from": "model",
+      "to": "reply"
+    },
+    {
+      "from": "vault",
+      "to": "reply",
+      "route": "orthogonal",
+      "from_anchor": "bottom",
+      "to_anchor": "right"
+    },
+    {
+      "from": "export",
+      "to": "logs"
+    }
+  ]
+}

@@ -3,6 +3,9 @@
 We keep each workshop's working project, setup instructions, and session notes in
 this repository's dated directories.
 
+Use the [workshop README template](templates/workshop-readme.md) when adding a
+workshop folder and its index entry.
+
 ## [End-to-End Agent Deployment](2026/2026-04-21-end-to-end-agent-deployment)
 
 April 21, 2026
@@ -174,7 +177,7 @@ snapshot, and a hardened system prompt. The folder holds the defensive code only
 
 Tech: Python · FastAPI · OpenAI Responses API · minsearch · Vite · `uv`
 
-## [German Behavioral-Therapy PII Anonymization Pipeline](2026/2026-12-10-pii-anonymization-pipeline)
+## [Building a CPU-Only PII Anonymization Pipeline with a Coding Agent](2026/2026-12-10-pii-anonymization-pipeline)
 
 December 10, 2026
 
