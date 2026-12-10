@@ -1,0 +1,156 @@
+[
+  {
+    "id": "t01_family_city",
+    "category": "clean_stt",
+    "text": "Ich hatte gestern wieder einen heftigen Streit mit meiner Schwester Anna in Tübingen. Danach habe ich kaum geschlafen.",
+    "entities": [
+      {"text": "Anna", "type": "PERSON"},
+      {"text": "Tübingen", "type": "LOCATION"}
+    ],
+    "must_preserve": ["Streit", "Schwester", "geschlafen"]
+  },
+  {
+    "id": "t02_workplace_boss",
+    "category": "clean_stt",
+    "text": "Mein Chef Herr Kowalski bei Siemens in Erlangen hat mich vor dem ganzen Team bloßgestellt. Ich habe richtige Panikattacken vor Montag.",
+    "entities": [
+      {"text": "Kowalski", "type": "PERSON"},
+      {"text": "Siemens", "type": "ORG"},
+      {"text": "Erlangen", "type": "LOCATION"}
+    ],
+    "must_preserve": ["Chef", "Panikattacken", "Team"]
+  },
+  {
+    "id": "t03_therapist_clinic_meds",
+    "category": "clinical_trap",
+    "text": "Dr. Martina Weber in der Schön Klinik Roseneck hat mir damals Sertralin verschrieben, aber die kognitive Verhaltenstherapie hilft mir deutlich besser.",
+    "entities": [
+      {"text": "Martina Weber", "type": "PERSON"},
+      {"text": "Schön Klinik Roseneck", "type": "ORG"}
+    ],
+    "must_preserve": ["Sertralin", "kognitive Verhaltenstherapie"]
+  },
+  {
+    "id": "t04_contact_details",
+    "category": "structured_pii",
+    "text": "Falls Sie mir das Arbeitsblatt schicken können, meine E-Mail ist markus.baumann@gmx.de und meine Handynummer ist 0176 48291034.",
+    "entities": [
+      {"text": "markus.baumann@gmx.de", "type": "EMAIL"},
+      {"text": "0176 48291034", "type": "PHONE"}
+    ],
+    "must_preserve": ["Arbeitsblatt"]
+  },
+  {
+    "id": "t05_address_dob",
+    "category": "structured_pii",
+    "text": "Ich heiße Lisa-Marie Schneider, bin am 14.03.1989 geboren und wohne in der Neckarhalde 14, 72070 Tübingen.",
+    "entities": [
+      {"text": "Lisa-Marie Schneider", "type": "PERSON"},
+      {"text": "14.03.1989", "type": "DATE"},
+      {"text": "Neckarhalde 14", "type": "LOCATION"},
+      {"text": "72070", "type": "LOCATION"},
+      {"text": "Tübingen", "type": "LOCATION"}
+    ],
+    "must_preserve": ["geboren", "wohne"]
+  },
+  {
+    "id": "t06_lowercase_stt",
+    "category": "lowercase_stt",
+    "text": "also ich hab gestern mit meinem partner lukas geredet und wir überlegen ob wir von münchen nach freiburg ziehen weil mich der druck bei allianz komplett kaputt macht",
+    "entities": [
+      {"text": "lukas", "type": "PERSON"},
+      {"text": "münchen", "type": "LOCATION"},
+      {"text": "freiburg", "type": "LOCATION"},
+      {"text": "allianz", "type": "ORG"}
+    ],
+    "must_preserve": ["partner", "druck", "kaputt"]
+  },
+  {
+    "id": "t07_genitive_family",
+    "category": "inflected",
+    "text": "Annas Mutter Sabine und Lukas' Vater Thomas verstehen überhaupt nicht, was eine Depression ist.",
+    "entities": [
+      {"text": "Annas", "type": "PERSON"},
+      {"text": "Sabine", "type": "PERSON"},
+      {"text": "Lukas", "type": "PERSON"},
+      {"text": "Thomas", "type": "PERSON"}
+    ],
+    "must_preserve": ["Mutter", "Vater", "Depression"]
+  },
+  {
+    "id": "t08_iban_insurance",
+    "category": "structured_pii",
+    "text": "Die Rechnung für die Sitzung wurde von meinem Konto DE89 3704 0044 0532 0130 00 abgebucht, meine Nummer bei der Techniker Krankenkasse ist K123456789.",
+    "entities": [
+      {"text": "DE89 3704 0044 0532 0130 00", "type": "IBAN"},
+      {"text": "Techniker Krankenkasse", "type": "ORG"}
+    ],
+    "must_preserve": ["Rechnung", "Sitzung"]
+  },
+  {
+    "id": "t09_spoken_date_stt",
+    "category": "spoken_stt",
+    "text": "Seit dem Autounfall am dritten Mai 2022 auf der A7 bei Würzburg habe ich ständig Albträume und vermeide die Autobahn.",
+    "entities": [
+      {"text": "dritten Mai 2022", "type": "DATE"},
+      {"text": "Würzburg", "type": "LOCATION"}
+    ],
+    "must_preserve": ["Autounfall", "Albträume", "Autobahn"]
+  },
+  {
+    "id": "t10_clinical_no_pii_1",
+    "category": "no_pii",
+    "text": "Wenn ich abends im Bett liege, fängt das Gedankenkarussell an. Ich habe versucht, die Atemübung aus der letzten Sitzung anzuwenden, und mein Puls wurde etwas ruhiger.",
+    "entities": [],
+    "must_preserve": ["Gedankenkarussell", "Atemübung", "Sitzung", "Puls"]
+  },
+  {
+    "id": "t11_clinical_no_pii_2",
+    "category": "no_pii",
+    "text": "Die Angst vor großen Menschenmengen ist nach der Exposition etwas besser geworden, aber im Supermarkt fühle ich mich immer noch angespannt.",
+    "entities": [],
+    "must_preserve": ["Angst", "Menschenmengen", "Exposition", "Supermarkt"]
+  },
+  {
+    "id": "t12_indirect_quasi",
+    "category": "indirect_pii",
+    "text": "Mein Sohn Jonas geht in die Grundschule am Schloßberg in Böblingen und seine Lehrerin Frau Becker hat mich unter +49 7031 982341 angerufen.",
+    "entities": [
+      {"text": "Jonas", "type": "PERSON"},
+      {"text": "Grundschule am Schloßberg", "type": "ORG"},
+      {"text": "Böblingen", "type": "LOCATION"},
+      {"text": "Becker", "type": "PERSON"},
+      {"text": "+49 7031 982341", "type": "PHONE"}
+    ],
+    "must_preserve": ["Sohn", "Lehrerin", "angerufen"]
+  },
+  {
+    "id": "t13_ambiguous_german_nouns",
+    "category": "clinical_trap",
+    "text": "Ich nehme morgens Escitalopram und mache danach Achtsamkeitstraining. Manchmal fühle ich mich wie im Burnout, besonders wenn die Sonne weg ist.",
+    "entities": [],
+    "must_preserve": ["Escitalopram", "Achtsamkeitstraining", "Burnout", "Sonne"]
+  },
+  {
+    "id": "t14_multi_mention",
+    "category": "clean_stt",
+    "text": "Ich habe Tobias gesagt, dass ich Abstand brauche. Aber Tobias hat mir trotzdem zwanzig Nachrichten geschickt, sogar an meine Firmenadresse bei der Deutschen Bahn in Berlin.",
+    "entities": [
+      {"text": "Tobias", "type": "PERSON"},
+      {"text": "Tobias", "type": "PERSON"},
+      {"text": "Deutschen Bahn", "type": "ORG"},
+      {"text": "Berlin", "type": "LOCATION"}
+    ],
+    "must_preserve": ["Abstand", "Nachrichten"]
+  },
+  {
+    "id": "t15_lowercase_phone_email",
+    "category": "lowercase_stt",
+    "text": "mein therapeut peter hoffmann hat gemeint ich soll ihm schreiben an p.hoffmann@praxis-mitte.de falls es mir am wochenende wieder schlecht geht",
+    "entities": [
+      {"text": "peter hoffmann", "type": "PERSON"},
+      {"text": "p.hoffmann@praxis-mitte.de", "type": "EMAIL"}
+    ],
+    "must_preserve": ["therapeut", "wochenende", "schlecht"]
+  }
+]

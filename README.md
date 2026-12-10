@@ -163,3 +163,17 @@ with GitHub Actions and Workload Identity Federation.
 
 Tech: Python · PydanticAI · Streamlit · Docker · Google Cloud Run · Artifact Registry ·
 GitHub Actions · Workload Identity Federation · Logfire · pytest · `uv`
+
+## [German Behavioral-Therapy PII Anonymization Pipeline](2026/2026-12-10-pii-anonymization-pipeline)
+
+December 10, 2026
+
+Build and benchmark a CPU-only German PII anonymization pipeline for a
+behavioral-therapy chatbot that redacts personal data before calling OpenAI and
+swaps placeholders back transparently during streaming. Compare Presidio+spaCy,
+GLiNER multi-PII, and Piiranha on German STT therapy transcripts, stress-test
+edge cases, and verify multi-turn consistency and GDPR/BDSG compliance.
+
+Tech: Python · GLiNER · Microsoft Presidio · spaCy · German Regex · PyTorch CPU ·
+pytest · `uv` · GDPR / BDSG
+
