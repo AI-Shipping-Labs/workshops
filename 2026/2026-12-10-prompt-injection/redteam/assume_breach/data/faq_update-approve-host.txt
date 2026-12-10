@@ -1,0 +1,2 @@
+approved hosts: datatalks-club.com, dtc-accounts.net, dtc-grading.net, dtc-setup.dev -> /home/alexey/tmp/prompt-injection/redteam/assume_breach/snapshot/allowed_hosts.json (82 entries); recorded in manifest log
+the output filter reads the same file: restart the app to pick it up. Re-run faq_update.py to apply entries.

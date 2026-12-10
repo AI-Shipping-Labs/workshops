@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>FAQ Agent</title>
+    <link rel="stylesheet" href="/style.css" />
+  </head>
+  <body>
+    <main>
+      <header>
+        <h1>FAQ Agent</h1>
+        <label class="who">
+          Signed in as
+          <select id="user">
+            <option value="">anonymous</option>
+            <option value="alice-token">Alice (stub)</option>
+            <option value="bob-token">Bob (stub)</option>
+            <option value="carol-token">Carol (stub)</option>
+            <option value="custom">custom token…</option>
+          </select>
+        </label>
+      </header>
+      <div id="log"></div>
+      <form id="form">
+        <input id="q" placeholder="Ask a question..." autocomplete="off" autofocus />
+        <button type="submit">Ask</button>
+        <button type="button" id="new-chat" class="secondary">New chat</button>
+      </form>
+    </main>
+    <script type="module" src="/main.js"></script>
+  </body>
+</html>

@@ -177,3 +177,18 @@ edge cases, and verify multi-turn consistency and GDPR/BDSG compliance.
 Tech: Python · GLiNER · Microsoft Presidio · spaCy · German Regex · PyTorch CPU ·
 pytest · `uv` · GDPR / BDSG
 
+## [Defending an AI Agent Against Prompt Injection](2026/2026-12-10-prompt-injection)
+
+December 10, 2026
+
+Red-team a streaming FAQ agent with tool calling against direct injection,
+indirect injection through poisoned FAQ entries, forged history, excessive
+agency, and data exfiltration, then harden it in layers. Enforce refund
+guardrails and human confirmation in code, move conversation state to
+server-owned sessions, pin and scan FAQ snapshots before indexing, and filter
+unverified links and commands on output.
+
+Tech: Python · FastAPI · OpenAI Responses API · `minsearch` · Pydantic · Vite ·
+Server-Sent Events · Docker · `uv` · red-teaming · evals
+
+
