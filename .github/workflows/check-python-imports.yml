@@ -1,4 +1,4 @@
-name: Check workshop Python imports
+name: Check workshop source
 
 on:
   pull_request:
@@ -14,3 +14,15 @@ jobs:
         with:
           python-version: '3.14'
       - run: python scripts/check_python_imports.py
+      - name: Require generated figures in workshop READMEs
+        shell: bash
+        run: |
+          status=0
+          git grep -niE '^[[:space:]]*(`{3,}|~{3,})[[:space:]]*mermaid([[:space:]]|$)' -- ':(glob)**/README.md' || status=$?
+          if [[ "$status" == 0 ]]; then
+            echo 'Generate the figure with diagram-creator and commit its light and dark SVGs.'
+            exit 1
+          fi
+          if [[ "$status" != 1 ]]; then
+            exit "$status"
+          fi
