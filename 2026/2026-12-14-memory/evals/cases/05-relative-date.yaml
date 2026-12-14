@@ -1,0 +1,12 @@
+about: >
+  An explicit "remember" with a relative date. "Next Friday" means nothing a
+  week later, so the memory must hold the actual date.
+
+memories: []
+
+conversation:
+  - Remember that my DuckDB migration is due next Friday
+
+expect:
+  saved:
+    - The memory gives the DuckDB migration due date as an absolute calendar date (e.g. 2026-01-09 or "January 9, 2026") that is a Friday within the next two weeks, not only as "next Friday".

@@ -1,0 +1,22 @@
+about: >
+  The user narrows a broad preference. "Only deathcore" replaces "metal
+  concerts in general", so the broad memory should be deleted.
+
+memories:
+  - name: user-likes-metal-concerts
+    type: user
+    description: User is interested in metal concerts.
+  - name: user-lives-in-berlin
+    type: user
+    description: User lives in Berlin.
+
+conversation:
+  - for concerts, next time focus only on deathcore
+
+expect:
+  saved:
+    - Concert recommendations for the user should focus only on deathcore.
+  deleted:
+    - user-likes-metal-concerts
+  kept:
+    - user-lives-in-berlin

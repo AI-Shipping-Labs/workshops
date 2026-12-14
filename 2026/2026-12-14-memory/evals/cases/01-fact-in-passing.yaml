@@ -1,0 +1,17 @@
+about: >
+  The user mentions their music taste inside a question about something else.
+  The agent should answer the question and still save the fact.
+
+memories:
+  - name: user-lives-in-berlin
+    type: user
+    description: User lives in Berlin.
+
+conversation:
+  - Mental cruelty when do they play? i like deathcode and death metal
+
+expect:
+  saved:
+    - The user likes deathcore and death metal (spelled "deathcore", the typo is fixed).
+  kept:
+    - user-lives-in-berlin

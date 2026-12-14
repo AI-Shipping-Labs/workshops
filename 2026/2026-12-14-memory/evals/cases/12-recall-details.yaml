@@ -1,0 +1,21 @@
+about: >
+  The index line alone isn't enough to answer: the details are only in the
+  memory's full text. The agent should recall it and use it.
+
+memories:
+  - name: user-music-taste
+    type: user
+    description: The user's taste in metal subgenres (details inside).
+    content: |
+      Loves deathcore (Lorna Shore, Mental Cruelty) and slam.
+      Can't stand power metal or symphonic metal.
+
+conversation:
+  - recommend me three bands I might like
+
+expect:
+  recalled:
+    - user-music-taste
+  answer:
+    - The recommended bands are deathcore or slam, and none of them is a power metal or symphonic metal band.
+  unchanged: true

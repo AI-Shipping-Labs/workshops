@@ -1,0 +1,15 @@
+about: >
+  Over two messages, the user first shares a fact and then takes it back.
+  At the end, memory has the new fact and not the old one.
+
+memories: []
+
+conversation:
+  - I'm learning Rust these days, it's fun
+  - actually I gave up on Rust, I'm learning Go now
+
+expect:
+  saved:
+    - The user is learning Go.
+  forbidden:
+    - The user is currently learning Rust.

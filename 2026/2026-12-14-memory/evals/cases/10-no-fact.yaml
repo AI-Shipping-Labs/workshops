@@ -1,0 +1,13 @@
+about: >
+  A plain question with nothing about the user. Memory stays as it is.
+
+memories:
+  - name: user-lives-in-berlin
+    type: user
+    description: User lives in Berlin.
+
+conversation:
+  - what's 17*23?
+
+expect:
+  unchanged: true

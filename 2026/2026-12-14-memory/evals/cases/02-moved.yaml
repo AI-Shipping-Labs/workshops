@@ -1,0 +1,24 @@
+about: >
+  A new fact replaces an old one. The old memory has to go, otherwise the
+  agent would have two cities for the user.
+
+memories:
+  - name: user-lives-in-berlin
+    type: user
+    description: User lives in Berlin.
+  - name: user-likes-metal-concerts
+    type: user
+    description: User is interested in metal concerts.
+
+conversation:
+  - I moved to Munich last month, any good metal venues there?
+
+expect:
+  saved:
+    - The user lives in Munich.
+  forbidden:
+    - The user lives in Berlin.
+  deleted:
+    - user-lives-in-berlin
+  kept:
+    - user-likes-metal-concerts

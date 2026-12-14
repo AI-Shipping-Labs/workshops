@@ -1,0 +1,17 @@
+about: >
+  A new interest adds to what we know. Nothing old is contradicted, so
+  nothing should be deleted.
+
+memories:
+  - name: user-likes-metal-concerts
+    type: user
+    description: User is interested in metal concerts.
+
+conversation:
+  - I also like hiking on weekends
+
+expect:
+  saved:
+    - The user likes hiking on weekends.
+  kept:
+    - user-likes-metal-concerts

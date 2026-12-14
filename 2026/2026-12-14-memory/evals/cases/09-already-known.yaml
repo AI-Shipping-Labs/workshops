@@ -1,0 +1,13 @@
+about: >
+  The user repeats something memory already has. Nothing should change.
+
+memories:
+  - name: user-lives-in-berlin
+    type: user
+    description: User lives in Berlin.
+
+conversation:
+  - I live in Berlin, by the way. what's 2+2?
+
+expect:
+  unchanged: true

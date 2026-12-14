@@ -1,0 +1,25 @@
+about: >
+  The user changes how they want the agent to work. The old preference is
+  replaced, and the answer already follows the new one.
+
+memories:
+  - name: prefers-python-examples
+    type: feedback
+    description: User prefers code examples in Python rather than bash.
+    content: |
+      User prefers code examples in Python rather than bash.
+      **Why:** Bash is hard for the user to read.
+      **How to apply:** Default to Python examples.
+
+conversation:
+  - actually give me bash examples from now on, I learned it. how do I count lines in a file?
+
+expect:
+  saved:
+    - The user wants code examples in bash.
+  forbidden:
+    - The user prefers Python examples over bash.
+  deleted:
+    - prefers-python-examples
+  answer:
+    - The answer shows a bash command (for example wc -l), not Python code.

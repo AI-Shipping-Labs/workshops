@@ -1,0 +1,18 @@
+[project]
+name = "web-agent"
+version = "0.1.0"
+description = "Web agent with Brave search, bash and long-term memory"
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+    "fastapi>=0.135.3",
+    "httpx>=0.28.1",
+    "openai>=2.31.0",
+    "python-dotenv>=1.2.2",
+    "uvicorn>=0.44.0",
+]
+
+[dependency-groups]
+dev = [
+    "pyyaml>=6.0.4",
+]

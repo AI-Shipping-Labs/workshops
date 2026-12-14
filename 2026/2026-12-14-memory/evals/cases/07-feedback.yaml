@@ -1,0 +1,15 @@
+about: >
+  A request about how the agent should answer. It matters beyond this
+  message, so it's saved as feedback, and it overrides the default
+  instruction to list sources.
+
+memories: []
+
+conversation:
+  - stop listing sources at the end, I don't need them. what's the capital of Peru?
+
+expect:
+  saved:
+    - A feedback memory says the user doesn't want sources listed at the end of answers.
+  answer:
+    - The answer says Lima and has no "Sources" section.

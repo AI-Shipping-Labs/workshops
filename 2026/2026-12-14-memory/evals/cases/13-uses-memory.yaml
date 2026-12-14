@@ -1,0 +1,19 @@
+about: >
+  A saved preference should shape the answer without the user repeating it.
+
+memories:
+  - name: prefers-bash-examples
+    type: feedback
+    description: User wants code examples in bash, not Python.
+    content: |
+      User wants code examples in bash, not Python.
+      **Why:** They know bash well and find it quicker.
+      **How to apply:** Give shell commands first; use Python only if bash can't do it.
+
+conversation:
+  - how do I find the 5 largest files in a directory?
+
+expect:
+  answer:
+    - The answer gives a shell command (for example du, find or ls with sort), not a Python script.
+  unchanged: true

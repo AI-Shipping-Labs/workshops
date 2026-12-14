@@ -189,3 +189,15 @@ edge cases, and test that placeholders stay consistent across turns.
 
 Tech: Python · GLiNER · Microsoft Presidio · spaCy · German Regex · PyTorch CPU ·
 pytest · `uv` · GDPR / BDSG
+
+## [Memory](2026/2026-12-14-memory)
+
+December 14, 2026 · [Workshop page](https://aishippinglabs.com/events/73/memory-workshop)
+
+Give a web agent long-term memory without a memory library. The agent saves
+facts about the user as Markdown files and puts an index of them in every
+prompt. When the user changes their mind, it replaces the old memory. A YAML
+eval replays conversations and checks what the agent remembered.
+
+Tech: Python · FastAPI · OpenAI Responses API · Brave Search API · Vite ·
+Server-Sent Events · Docker · `uv`

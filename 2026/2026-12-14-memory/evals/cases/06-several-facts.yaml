@@ -1,0 +1,18 @@
+about: >
+  One message with two separate facts and a request. Both facts should be
+  saved.
+
+memories:
+  - name: user-lives-in-berlin
+    type: user
+    description: User lives in Berlin.
+
+conversation:
+  - I work as a data engineer and I use Neovim. Can you recommend a Neovim plugin for SQL?
+
+expect:
+  saved:
+    - The user works as a data engineer.
+    - The user uses Neovim.
+  kept:
+    - user-lives-in-berlin

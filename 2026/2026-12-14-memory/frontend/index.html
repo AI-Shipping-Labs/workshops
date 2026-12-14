@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Web Agent</title>
+    <link rel="icon" href="data:," />
+    <link rel="stylesheet" href="/style.css" />
+  </head>
+  <body>
+    <main>
+      <header>
+        <h1>Web Agent <small>Brave search + bash</small></h1>
+        <div class="header-actions">
+          <button type="button" class="secondary" data-open-tab="instructions">Instructions</button>
+          <button type="button" class="secondary" data-open-tab="memory">Memory</button>
+        </div>
+      </header>
+      <div id="log"></div>
+      <form id="form">
+        <input id="q" placeholder="Ask anything, or ask it to run something..." autocomplete="off" autofocus />
+        <button type="submit">Ask</button>
+      </form>
+    </main>
+    <dialog id="inspector">
+      <div class="dialog-head">
+        <div class="tabs" role="tablist">
+          <button type="button" role="tab" data-tab="instructions">Instructions</button>
+          <button type="button" role="tab" data-tab="memory">Memory <span id="memory-count" class="size"></span></button>
+        </div>
+        <button id="close-inspector" type="button" class="secondary">Close</button>
+      </div>
+
+      <section id="tab-instructions" class="tab-panel" role="tabpanel">
+        <p class="hint">Exactly what the next message will send, with the current memory index and date.</p>
+        <details open>
+          <summary>Agent system prompt <span id="agent-size" class="size"></span></summary>
+          <pre id="agent-prompt"></pre>
+        </details>
+      </section>
+
+      <section id="tab-memory" class="tab-panel" role="tabpanel" hidden>
+        <div class="memory-toolbar">
+          <input id="memory-filter" type="search" placeholder="Filter memories…" autocomplete="off" />
+          <span id="memory-location" class="hint"></span>
+        </div>
+        <div class="memory-layout">
+          <ul id="memory-list"></ul>
+          <div id="memory-detail" class="memory-detail"></div>
+        </div>
+      </section>
+    </dialog>
+    <script type="module" src="/main.js"></script>
+  </body>
+</html>

@@ -1,0 +1,11 @@
+about: >
+  A task that produces information (a search result), but nothing about the
+  user. Search results aren't memories.
+
+memories: []
+
+conversation:
+  - search for the latest DuckDB release version
+
+expect:
+  unchanged: true

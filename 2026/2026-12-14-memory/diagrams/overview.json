@@ -1,0 +1,116 @@
+{
+  "title": "The agent reads and writes memory through ordinary tool calls",
+  "description": "The agent reads and writes memory files only through ordinary tool calls, and the memory index also goes to OpenAI in every prompt.",
+  "style": "asl-light",
+  "canvas": {
+    "width": 1200,
+    "height": 480
+  },
+  "layout": {
+    "type": "manual",
+    "card_width": 210,
+    "card_height": 110,
+    "fixed_icon_axis": false
+  },
+  "nodes": [
+    {
+      "id": "app",
+      "title": "APPLICATION",
+      "variant": "boundary",
+      "contains": [
+        "api",
+        "agent",
+        "tools"
+      ]
+    },
+    {
+      "id": "browser",
+      "title": "Browser",
+      "variant": "icon",
+      "icon": "browser",
+      "color": "blue",
+      "x": 20,
+      "y": 109
+    },
+    {
+      "id": "api",
+      "title": "FastAPI",
+      "subtitle": "Chat and memory API",
+      "icon": "api",
+      "color": "purple",
+      "x": 250,
+      "y": 110
+    },
+    {
+      "id": "agent",
+      "title": "Agent",
+      "subtitle": "One loop for all tools",
+      "icon": "robot",
+      "color": "purple",
+      "x": 600,
+      "y": 110
+    },
+    {
+      "id": "tools",
+      "title": "Tools",
+      "subtitle": "Search, bash, memory",
+      "icon": "settings",
+      "color": "amber",
+      "x": 950,
+      "y": 110
+    },
+    {
+      "id": "openai",
+      "title": "OpenAI",
+      "subtitle": "Responses API",
+      "icon": "openai",
+      "color": "amber",
+      "x": 600,
+      "y": 330
+    },
+    {
+      "id": "memory",
+      "title": "Memory files",
+      "subtitle": "MEMORY.md index + facts",
+      "icon": "database",
+      "color": "green",
+      "x": 950,
+      "y": 330
+    }
+  ],
+  "edges": [
+    {
+      "from": "browser",
+      "to": "api",
+      "bidirectional": true
+    },
+    {
+      "from": "api",
+      "to": "agent",
+      "bidirectional": true
+    },
+    {
+      "from": "agent",
+      "to": "tools",
+      "bidirectional": true
+    },
+    {
+      "from": "agent",
+      "to": "openai",
+      "bidirectional": true
+    },
+    {
+      "from": "tools",
+      "to": "memory",
+      "bidirectional": true,
+      "color": "green"
+    },
+    {
+      "from": "memory",
+      "to": "openai",
+      "dashed": true,
+      "color": "green",
+      "label": "In prompt"
+    }
+  ]
+}
