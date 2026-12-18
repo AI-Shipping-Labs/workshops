@@ -25,7 +25,7 @@
     },
     {
       "id": "reporting",
-      "title": "Reporting stays reachable",
+      "title": "Reporting is reachable",
       "eyebrow": "REPORTING CHECK",
       "subtitle": "/readyz returned HTTP 200",
       "icon": "check",

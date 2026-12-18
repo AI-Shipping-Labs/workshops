@@ -47,21 +47,21 @@
     <rect width="404" height="96" rx="18" fill="#eff6ff" stroke="#2563eb"/>
     <text class="eyebrow" x="202" y="18" font-size="13">PROPOSED DIFF</text>
     <use href="#icon-pull-request" x="16" y="28" width="34" height="34" color="#2563eb"/>
-    <text class="node-title icon-copy" x="62" y="51.12" font-size="17">Internal reporting Service</text>
+    <text class="node-title icon-copy" x="62" y="52.2" font-size="20">Internal reporting Service</text>
     <text class="node-subtitle" x="202" y="83" font-size="16">k8s/reporting.yaml · type: ClusterIP</text>
   </g>
   <g class="node node-green" transform="translate(25 181)" filter="url(#shadow)">
     <rect width="343" height="96" rx="18" fill="#f5fbe7" stroke="#648900"/>
     <text class="eyebrow" x="171.5" y="18" font-size="13">REPORTING CHECK</text>
     <use href="#icon-check" x="16" y="28" width="34" height="34" color="#648900"/>
-    <text class="node-title icon-copy" x="62" y="51.12" font-size="17">Reporting stays reachable</text>
+    <text class="node-title icon-copy" x="62" y="52.2" font-size="20">Reporting is reachable</text>
     <text class="node-subtitle" x="171.5" y="83" font-size="16">/readyz returned HTTP 200</text>
   </g>
   <g class="node node-green" transform="translate(392 181)" filter="url(#shadow)">
     <rect width="343" height="96" rx="18" fill="#f5fbe7" stroke="#648900"/>
     <text class="eyebrow" x="171.5" y="18" font-size="13">CHECKOUT CHECK</text>
     <use href="#icon-check" x="16" y="28" width="34" height="34" color="#648900"/>
-    <text class="node-title icon-copy" x="62" y="51.12" font-size="17">Checkout still responds</text>
+    <text class="node-title icon-copy" x="62" y="52.2" font-size="20">Checkout still responds</text>
     <text class="node-subtitle" x="171.5" y="83" font-size="16">/health returned HTTP 200</text>
   </g>
 </svg>
