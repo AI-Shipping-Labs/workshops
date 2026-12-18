@@ -1,0 +1,82 @@
+{
+  "title": "Review and verify an assistant’s change",
+  "description": "The engineer reviews the diff and chooses between requesting a revision and applying the change. After applying, they check reporting and checkout in the simulated cluster.",
+  "canvas": {
+    "width": 1070,
+    "height": 346
+  },
+  "layout": {
+    "type": "manual",
+    "card_width": 185,
+    "card_height": 77
+  },
+  "nodes": [
+    {
+      "id": "assistant",
+      "title": "Draft change",
+      "icon": "robot",
+      "color": "purple",
+      "x": 40,
+      "y": 133
+    },
+    {
+      "id": "review",
+      "title": "Review diff",
+      "icon": "pull-request",
+      "color": "blue",
+      "x": 290,
+      "y": 133,
+      "width": 212
+    },
+    {
+      "id": "revision",
+      "title": "Request revision",
+      "icon": "message",
+      "color": "blue",
+      "x": 565,
+      "y": 39,
+      "width": 220
+    },
+    {
+      "id": "apply",
+      "title": "Apply change",
+      "icon": "settings",
+      "color": "amber",
+      "x": 565,
+      "y": 228
+    },
+    {
+      "id": "checks",
+      "title": "Run checks",
+      "icon": "check",
+      "color": "green",
+      "x": 810,
+      "y": 228,
+      "width": 213
+    }
+  ],
+  "edges": [
+    {
+      "from": "assistant",
+      "to": "review"
+    },
+    {
+      "from": "review",
+      "to": "revision",
+      "from_anchor": "right_top",
+      "to_anchor": "left",
+      "route": "step"
+    },
+    {
+      "from": "review",
+      "to": "apply",
+      "from_anchor": "right_bottom",
+      "to_anchor": "left",
+      "route": "step"
+    },
+    {
+      "from": "apply",
+      "to": "checks"
+    }
+  ]
+}

@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f6f7fa">
+  <title>Add a reporting service · InfraGym</title>
+  <link rel="stylesheet" href="app.css">
+  <script defer src="workspace-api.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <button class="brand" id="home" aria-label="InfraGym, back to assignment"><span class="brand-mark" aria-hidden="true"></span>InfraGym</button>
+    <span id="project-name"></span>
+    <span class="simulation"><span aria-hidden="true"></span>Simulation</span>
+    <button id="restart" class="quiet" hidden>Restart</button>
+  </header>
+
+  <main id="assignment">
+    <article id="brief"></article>
+    <div class="start">
+      <button id="enter" class="primary">Enter project <span aria-hidden="true">→</span></button>
+    </div>
+    <noscript>Enable JavaScript to open this simulated project.</noscript>
+  </main>
+
+  <main id="workspace" hidden>
+    <nav id="tabs" aria-label="Project views">
+      <button data-tab="chat" aria-controls="chat">Chat</button>
+      <button data-tab="task" aria-controls="context">Task</button>
+      <button data-tab="files" aria-controls="context">Files</button>
+      <button data-tab="cluster" aria-controls="context">Cluster</button>
+      <button data-tab="checks" aria-controls="context">Checks</button>
+    </nav>
+    <section id="chat" aria-labelledby="chat-label">
+      <header class="chat-head">
+        <h2 id="chat-label">Assistant</h2>
+        <span id="chat-status" class="state-label"></span>
+      </header>
+      <div id="thread" tabindex="0" aria-label="Conversation thread">
+        <div class="column">
+          <div id="history" role="log" aria-label="Messages"></div>
+          <div id="next"></div>
+        </div>
+      </div>
+      <div class="column compose-area">
+        <form id="composer" aria-label="Message the assistant">
+          <textarea id="prompt" rows="2" placeholder="Ask the assistant or give it a task…" aria-label="Message" required></textarea>
+          <button type="submit" class="primary" aria-label="Send message" title="Send message (Enter)" disabled>
+            <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M10 16V4M4 10l6-6 6 6"/>
+            </svg>
+          </button>
+        </form>
+        <small id="compose-hint">Enter to send <span aria-hidden="true">·</span> Shift+Enter for a new line</small>
+      </div>
+    </section>
+    <aside id="context" tabindex="0" aria-label="Project context"></aside>
+    <div id="notice" role="status" hidden></div>
+  </main>
+
+  <dialog id="reset-dialog" aria-labelledby="reset-heading">
+    <form method="dialog">
+      <h2 id="reset-heading">Restart this project?</h2>
+      <p>This clears your conversation, file changes and checks, and restores the original storefront.</p>
+      <div class="row end">
+        <button value="cancel" autofocus>Cancel</button>
+        <button class="primary" value="restart">Restart project</button>
+      </div>
+    </form>
+  </dialog>
+</body>
+</html>

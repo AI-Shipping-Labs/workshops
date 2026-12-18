@@ -201,3 +201,13 @@ eval replays conversations and checks what the agent remembered.
 
 Tech: Python · FastAPI · OpenAI Responses API · Brave Search API · Vite ·
 Server-Sent Events · Docker · `uv`
+
+## [UX and Usability Testing for AI Applications](2026/2026-12-17-ux-usability-testing-ai-applications)
+
+December 17, 2026 · [Workshop page](https://aishippinglabs.com/events/80/ux-usability-testing-ai-applications-workshop)
+
+Use InfraGym to observe how participants look up the cluster’s starting state,
+review an assistant’s proposed change, and check the result. You’ll work in
+a simulated Kubernetes cluster.
+
+Tech: HTML · CSS · JavaScript · Kubernetes manifests
