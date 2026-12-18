@@ -214,7 +214,7 @@ Tech: HTML · CSS · JavaScript · Kubernetes manifests
 
 ## [RAG Eval-Driven Development](2026/2026-12-18-rag-eval-driven-development)
 
-December 18, 2026
+December 18, 2026 · [Workshop page](https://aishippinglabs.com/workshops/rag-eval-driven-development)
 
 Improve a course FAQ bot from real usage. Teacher corrections in the chat logs
 become eval cases, and an LLM judge replays them against the RAG pipeline after

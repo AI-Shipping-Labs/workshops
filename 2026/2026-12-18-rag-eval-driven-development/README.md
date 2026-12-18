@@ -1,5 +1,7 @@
 # RAG Eval-Driven Development
 
+[Follow the workshop on AI Shipping Labs](https://aishippinglabs.com/workshops/rag-eval-driven-development).
+
 A FAQ chat bot for a course, built with retrieval-augmented generation, and a
 loop for improving it from real usage. Students ask questions in a small web
 chat. When the bot is wrong, a teacher replies in the same thread. Those
