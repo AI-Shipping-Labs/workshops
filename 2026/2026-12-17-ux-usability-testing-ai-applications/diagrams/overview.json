@@ -1,82 +1,63 @@
 {
-  "title": "Review and verify an assistant’s change",
-  "description": "The engineer reviews the diff and chooses between requesting a revision and applying the change. After applying, they check reporting and checkout in the simulated cluster.",
+  "title": "Review and check the reporting change",
+  "description": "The proposed YAML shows a ClusterIP Service in storefront. After applying it, the checks show a healthy internal reporting endpoint and a healthy checkout endpoint.",
+  "style": "asl-light",
   "canvas": {
-    "width": 1070,
-    "height": 346
+    "width": 760,
+    "height": 309
   },
   "layout": {
     "type": "manual",
-    "card_width": 185,
-    "card_height": 77
+    "card_width": 343,
+    "card_height": 96
   },
   "nodes": [
     {
-      "id": "assistant",
-      "title": "Draft change",
-      "icon": "robot",
-      "color": "purple",
-      "x": 40,
-      "y": 133
-    },
-    {
       "id": "review",
-      "title": "Review diff",
+      "title": "Internal reporting Service",
+      "eyebrow": "PROPOSED DIFF",
+      "subtitle": "k8s/reporting.yaml · type: ClusterIP",
       "icon": "pull-request",
       "color": "blue",
-      "x": 290,
-      "y": 133,
-      "width": 212
+      "x": 178,
+      "y": 28,
+      "width": 404
     },
     {
-      "id": "revision",
-      "title": "Request revision",
-      "icon": "message",
-      "color": "blue",
-      "x": 565,
-      "y": 39,
-      "width": 220
-    },
-    {
-      "id": "apply",
-      "title": "Apply change",
-      "icon": "settings",
-      "color": "amber",
-      "x": 565,
-      "y": 228
-    },
-    {
-      "id": "checks",
-      "title": "Run checks",
+      "id": "reporting",
+      "title": "Reporting stays reachable",
+      "eyebrow": "REPORTING CHECK",
+      "subtitle": "/readyz returned HTTP 200",
       "icon": "check",
       "color": "green",
-      "x": 810,
-      "y": 228,
-      "width": 213
+      "x": 25,
+      "y": 181
+    },
+    {
+      "id": "checkout",
+      "title": "Checkout still responds",
+      "eyebrow": "CHECKOUT CHECK",
+      "subtitle": "/health returned HTTP 200",
+      "icon": "check",
+      "color": "green",
+      "x": 392,
+      "y": 181
     }
   ],
   "edges": [
     {
-      "from": "assistant",
-      "to": "review"
+      "from": "review",
+      "to": "reporting",
+      "from_anchor": "bottom",
+      "to_anchor": "top",
+      "route": "orthogonal"
     },
     {
       "from": "review",
-      "to": "revision",
-      "from_anchor": "right_top",
-      "to_anchor": "left",
-      "route": "step"
-    },
-    {
-      "from": "review",
-      "to": "apply",
-      "from_anchor": "right_bottom",
-      "to_anchor": "left",
-      "route": "step"
-    },
-    {
-      "from": "apply",
-      "to": "checks"
+      "to": "checkout",
+      "from_anchor": "bottom",
+      "to_anchor": "top",
+      "route": "orthogonal"
     }
   ]
 }

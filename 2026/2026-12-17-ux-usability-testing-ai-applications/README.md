@@ -15,7 +15,7 @@ the current attempt in browser storage.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="diagrams/overview-dark.svg">
-  <img alt="The engineer reviews the diff and chooses between requesting a revision and applying the change. After applying, they check reporting and checkout in the simulated cluster." src="diagrams/overview.svg">
+  <img alt="The proposed YAML shows a ClusterIP Service in storefront. After applying it, the checks show a healthy internal reporting endpoint and a healthy checkout endpoint." src="diagrams/overview.svg">
 </picture>
 
 ## Run locally

@@ -1,6 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1070" height="346" viewBox="0 0 1070 346" role="img" aria-labelledby="title desc">
-  <title id="title">Review and verify an assistant’s change</title>
-  <desc id="desc">The engineer reviews the diff and chooses between requesting a revision and applying the change. After applying, they check reporting and checkout in the simulated cluster.</desc>
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="309" viewBox="0 0 760 309" role="img" aria-labelledby="title desc">
+  <title id="title">Review and check the reporting change</title>
+  <desc id="desc">The proposed YAML shows a ClusterIP Service in storefront. After applying it, the checks show a healthy internal reporting endpoint and a healthy checkout endpoint.</desc>
   <defs>
     <filter id="shadow" x="-20%" y="-20%" width="140%" height="150%">
       <feDropShadow dx="0" dy="4" stdDeviation="5" flood-color="#000000" flood-opacity="0.45"/>
@@ -12,30 +12,13 @@
     <marker id="arrow-red" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" orient="auto"><path d="M0 0 10 5 0 10Z" fill="#f87171"/></marker>
     <marker id="arrow-gray" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" orient="auto"><path d="M0 0 10 5 0 10Z" fill="#a3a3a3"/></marker>
     <symbol id="icon-check" viewBox="0 0 24 24">
-        <circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="m7.5 12 3 3 6-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-      </symbol>
-    <symbol id="icon-message" viewBox="0 0 24 24">
-        <path d="M4 4h16v12H9l-5 4Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-        <path d="M8 9h8M8 13h5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+        <circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="m7.5 12 3 3 6-7" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
       </symbol>
     <symbol id="icon-pull-request" viewBox="0 0 24 24">
-        <circle cx="6" cy="5" r="2.5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="6" cy="19" r="2.5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="18" cy="19" r="2.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M6 7.5v9M15 5h1a2 2 0 0 1 2 2v9.5M13 2l3 3-3 3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-      </symbol>
-    <symbol id="icon-robot" viewBox="0 0 24 24">
-        <path d="M12 5V2.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
-        <circle cx="12" cy="2.5" r="1" fill="currentColor"/>
-        <rect x="4" y="5" width="16" height="15" rx="3" fill="none" stroke="currentColor" stroke-width="1.8"/>
-        <path d="M4 10H2.5v5H4M20 10h1.5v5H20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
-        <circle cx="9" cy="11" r="1.3" fill="currentColor"/>
-        <circle cx="15" cy="11" r="1.3" fill="currentColor"/>
-        <path d="M8.5 16h7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
-      </symbol>
-    <symbol id="icon-settings" viewBox="0 0 24 24">
-        <circle cx="12" cy="12" r="3" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9 7 7M17 17l2.1 2.1M19.1 4.9 17 7M7 17l-2.1 2.1" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+        <circle cx="6" cy="5" r="2.5" fill="none" stroke="currentColor" stroke-width="1.5"/><circle cx="6" cy="19" r="2.5" fill="none" stroke="currentColor" stroke-width="1.5"/><circle cx="18" cy="19" r="2.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M6 7.5v9M15 5h1a2 2 0 0 1 2 2v9.5M13 2l3 3-3 3" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
       </symbol>
     <style>
       text { font-family: "Inter", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; fill: #fafafa; }
-      symbol [stroke] { vector-effect: non-scaling-stroke; }
       .node rect { stroke-width: 2; }
       .node-boundary rect { stroke-width: 2; stroke-dasharray: 8 8; }
       .boundary-title { font-size: 16px; font-weight: 750; text-anchor: start; }
@@ -55,36 +38,30 @@
       .center-detail { font-weight: 600; fill: #a3a3a3; text-anchor: middle; }
     </style>
   </defs>
-  <rect width="1070" height="346" fill="#0a0a0a"/>
+  <rect width="760" height="309" fill="#0a0a0a"/>
 
-  <path class="edge" d="M225 171.5L290 171.5" stroke="#a3a3a3" marker-end="url(#arrow-gray)"/>
-  <path class="edge" d="M502 171.5H631.5Q643.5 171.5 643.5 159.5V116" stroke="#a3a3a3" marker-end="url(#arrow-gray)"/>
-  <path class="edge" d="M502 171.5H614Q626 171.5 626 183.5V228" stroke="#a3a3a3" marker-end="url(#arrow-gray)"/>
-  <path class="edge" d="M750 266.5L810 266.5" stroke="#a3a3a3" marker-end="url(#arrow-gray)"/>
+  <path class="edge" d="M380 124V152.5H196.5V181" stroke="#a3a3a3" marker-end="url(#arrow-gray)"/>
+  <path class="edge" d="M380 124V152.5H563.5V181" stroke="#a3a3a3" marker-end="url(#arrow-gray)"/>
 
-  <g class="node node-purple" transform="translate(40 133)" filter="url(#shadow)">
-    <rect width="185" height="77" rx="16" fill="#2e1065" stroke="#a78bfa"/>
-    <use href="#icon-robot" x="16" y="19" width="34" height="34" color="#a78bfa"/>
-    <text class="node-title icon-copy" x="62" y="27" font-size="14">Draft change</text>
+  <g class="node node-blue" transform="translate(178 28)" filter="url(#shadow)">
+    <rect width="404" height="96" rx="18" fill="#172554" stroke="#60a5fa"/>
+    <text class="eyebrow" x="202" y="18" font-size="13">PROPOSED DIFF</text>
+    <use href="#icon-pull-request" x="16" y="28" width="34" height="34" color="#60a5fa"/>
+    <text class="node-title icon-copy" x="62" y="51.12" font-size="17">Internal reporting Service</text>
+    <text class="node-subtitle" x="202" y="83" font-size="16">k8s/reporting.yaml · type: ClusterIP</text>
   </g>
-  <g class="node node-blue" transform="translate(290 133)" filter="url(#shadow)">
-    <rect width="212" height="77" rx="16" fill="#172554" stroke="#60a5fa"/>
-    <use href="#icon-pull-request" x="16" y="19" width="34" height="34" color="#60a5fa"/>
-    <text class="node-title icon-copy" x="62" y="27" font-size="14">Review diff</text>
+  <g class="node node-green" transform="translate(25 181)" filter="url(#shadow)">
+    <rect width="343" height="96" rx="18" fill="#1a2e05" stroke="#bfff00"/>
+    <text class="eyebrow" x="171.5" y="18" font-size="13">REPORTING CHECK</text>
+    <use href="#icon-check" x="16" y="28" width="34" height="34" color="#bfff00"/>
+    <text class="node-title icon-copy" x="62" y="51.12" font-size="17">Reporting stays reachable</text>
+    <text class="node-subtitle" x="171.5" y="83" font-size="16">/readyz returned HTTP 200</text>
   </g>
-  <g class="node node-blue" transform="translate(565 39)" filter="url(#shadow)">
-    <rect width="220" height="77" rx="16" fill="#172554" stroke="#60a5fa"/>
-    <use href="#icon-message" x="16" y="19" width="34" height="34" color="#60a5fa"/>
-    <text class="node-title icon-copy" x="62" y="27" font-size="14">Request revision</text>
-  </g>
-  <g class="node node-amber" transform="translate(565 228)" filter="url(#shadow)">
-    <rect width="185" height="77" rx="16" fill="#431407" stroke="#fb923c"/>
-    <use href="#icon-settings" x="16" y="19" width="34" height="34" color="#fb923c"/>
-    <text class="node-title icon-copy" x="62" y="27" font-size="14">Apply change</text>
-  </g>
-  <g class="node node-green" transform="translate(810 228)" filter="url(#shadow)">
-    <rect width="213" height="77" rx="16" fill="#1a2e05" stroke="#bfff00"/>
-    <use href="#icon-check" x="16" y="19" width="34" height="34" color="#bfff00"/>
-    <text class="node-title icon-copy" x="62" y="27" font-size="14">Run checks</text>
+  <g class="node node-green" transform="translate(392 181)" filter="url(#shadow)">
+    <rect width="343" height="96" rx="18" fill="#1a2e05" stroke="#bfff00"/>
+    <text class="eyebrow" x="171.5" y="18" font-size="13">CHECKOUT CHECK</text>
+    <use href="#icon-check" x="16" y="28" width="34" height="34" color="#bfff00"/>
+    <text class="node-title icon-copy" x="62" y="51.12" font-size="17">Checkout still responds</text>
+    <text class="node-subtitle" x="171.5" y="83" font-size="16">/health returned HTTP 200</text>
   </g>
 </svg>
