@@ -1,0 +1,21 @@
+{
+  "title": "Teacher corrections in the logs become eval cases",
+  "description": "Teacher corrections in the chat logs become eval cases, and every change to the bot is replayed against all cases before it ships.",
+  "style": "asl-light",
+  "canvas": {"width": 940, "height": 800},
+  "layout": {"type": "ring", "card_width": 260, "card_height": 100},
+  "nodes": [
+    {"id": "bot", "title": "FAQ bot", "subtitle": "Answers from faq.json", "icon": "robot", "color": "purple"},
+    {"id": "logs", "title": "Chat logs", "subtitle": "Teachers correct answers", "icon": "message", "color": "blue"},
+    {"id": "cases", "title": "Eval cases", "subtitle": "New failures, no duplicates", "icon": "document", "color": "amber"},
+    {"id": "judge", "title": "Judge", "subtitle": "Replays every case", "icon": "check", "color": "green"},
+    {"id": "fix", "title": "Fix the bot", "subtitle": "FAQ, retrieval, prompt", "icon": "settings", "color": "purple"}
+  ],
+  "edges": [
+    {"from": "bot", "to": "logs", "route": "ring"},
+    {"from": "logs", "to": "cases", "route": "ring"},
+    {"from": "cases", "to": "judge", "route": "ring"},
+    {"from": "judge", "to": "fix", "route": "ring"},
+    {"from": "fix", "to": "bot", "route": "ring"}
+  ]
+}
