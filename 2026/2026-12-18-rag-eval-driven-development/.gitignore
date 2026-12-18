@@ -1,0 +1,5 @@
+.env
+.venv/
+__pycache__/
+logs/
+evals/last_run.json

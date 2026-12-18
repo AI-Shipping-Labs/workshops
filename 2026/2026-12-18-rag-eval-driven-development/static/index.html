@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FAQ bot — #course-llm-zoomcamp</title>
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; height: 100vh; display: flex; font: 15px/1.45 -apple-system, "Segoe UI", Roboto, sans-serif; color: #1d1c1d; }
+  aside { width: 220px; background: #3f0e40; color: #cfc3cf; padding: 16px; flex-shrink: 0; }
+  aside h1 { font-size: 17px; color: #fff; margin: 0 0 18px; }
+  aside .channel { background: #1164a3; color: #fff; padding: 4px 10px; border-radius: 6px; margin-bottom: 24px; }
+  aside label { display: block; font-size: 12px; text-transform: uppercase; letter-spacing: .05em; margin-bottom: 6px; }
+  .roles { display: flex; gap: 6px; }
+  .roles button { flex: 1; padding: 7px 0; border: 1px solid #7a5a7b; background: transparent; color: #cfc3cf; border-radius: 6px; cursor: pointer; font: inherit; }
+  .roles button.active { background: #fff; color: #3f0e40; font-weight: 700; border-color: #fff; }
+  aside p { font-size: 12.5px; margin-top: 18px; }
+  main, #thread { display: flex; flex-direction: column; min-width: 0; }
+  main { flex: 1; }
+  #thread { width: 42%; border-left: 1px solid #ddd; display: none; }
+  #thread.open { display: flex; }
+  header { padding: 12px 18px; border-bottom: 1px solid #ddd; font-weight: 700; display: flex; justify-content: space-between; }
+  header button { border: 0; background: none; font-size: 18px; cursor: pointer; }
+  .list { flex: 1; overflow-y: auto; padding: 10px 0; }
+  .msg { display: flex; gap: 10px; padding: 7px 18px; }
+  .msg:hover { background: #f8f8f8; }
+  .avatar { width: 36px; height: 36px; border-radius: 6px; color: #fff; font-weight: 700; display: grid; place-items: center; flex-shrink: 0; }
+  .student .avatar { background: #2b8a5c; }
+  .teacher .avatar { background: #c2410c; }
+  .bot .avatar { background: #1164a3; }
+  .name { font-weight: 700; }
+  .name small { font-weight: 400; color: #777; margin-left: 6px; }
+  .text { white-space: pre-wrap; overflow-wrap: anywhere; }
+  .meta { margin-top: 4px; font-size: 13px; display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+  .meta a { color: #1164a3; cursor: pointer; font-weight: 600; }
+  .tag { background: #fde8dc; color: #9a3412; border-radius: 4px; padding: 0 6px; font-size: 12px; font-weight: 600; }
+  .react { border: 1px solid #ddd; background: #fff; border-radius: 12px; padding: 0 8px; cursor: pointer; }
+  .react.on { background: #e8f1fa; border-color: #1164a3; }
+  details { font-size: 12.5px; color: #555; }
+  form { padding: 12px 18px; border-top: 1px solid #ddd; display: flex; gap: 8px; }
+  input { flex: 1; padding: 9px 12px; border: 1px solid #bbb; border-radius: 8px; font: inherit; }
+  form button { padding: 0 16px; border: 0; background: #007a5a; color: #fff; border-radius: 8px; font: inherit; font-weight: 600; cursor: pointer; }
+</style>
+</head>
+<body>
+<aside>
+  <h1>LLM Zoomcamp</h1>
+  <div class="channel"># course-llm-zoomcamp</div>
+  <label>You are posting as</label>
+  <div class="roles">
+    <button data-role="student">Student</button>
+    <button data-role="teacher">Teacher</button>
+  </div>
+  <p>A teacher reply in a thread is a correction: the bot stays silent and the reply is logged as a correction. Mention @bot to ask it something instead.</p>
+</aside>
+
+<main>
+  <header><span># course-llm-zoomcamp</span></header>
+  <div class="list" id="channel"></div>
+  <form id="channel-form"><input placeholder="Ask a question in #course-llm-zoomcamp" autocomplete="off"><button>Send</button></form>
+</main>
+
+<section id="thread">
+  <header><span>Thread</span><button id="close">×</button></header>
+  <div class="list" id="thread-list"></div>
+  <form id="thread-form"><input placeholder="Reply in thread" autocomplete="off"><button>Send</button></form>
+</section>
+
+<script>
+let role = localStorage.getItem("role") || "student";
+let openThread = location.hash.slice(1) || null;
+let events = [];
+let lastRendered = "";
+
+const names = { student: "Student", teacher: "Alexey (teacher)", bot: "FAQ Bot" };
+const escape = (s) => s.replace(/[&<>]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;" }[c]));
+
+function setRole(next) {
+  role = next;
+  localStorage.setItem("role", role);
+  document.querySelectorAll(".roles button").forEach((b) => b.classList.toggle("active", b.dataset.role === role));
+  lastRendered = "";
+  render();
+}
+
+function messageHtml(m, inThread) {
+  const messages = events.filter((e) => e.type === "message");
+  const time = new Date(m.ts * 1000).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
+  let meta = "";
+
+  if (!inThread) {
+    const replies = messages.filter((r) => r.thread_id === m.id && r.id !== m.id).length;
+    meta += `<a data-open="${m.id}">${replies ? replies + (replies === 1 ? " reply" : " replies") : "Reply in thread"}</a>`;
+  }
+  if (m.role === "teacher" && m.thread_id !== m.id && !m.text.toLowerCase().includes("@bot")) {
+    meta += `<span class="tag">correction</span>`;
+  }
+  if (m.role === "bot") {
+    const retrieved = m.search_results || [];
+    if (retrieved.length) {
+      meta += `<details><summary>${retrieved.length} FAQ entries used</summary>${retrieved.map((d) => `[${d.id}] ${escape(d.question)}`).join("<br>")}</details>`;
+    }
+  }
+
+  return `<div class="msg ${m.role}">
+    <div class="avatar">${names[m.role][0]}</div>
+    <div>
+      <div class="name">${names[m.role]}<small>${time}</small></div>
+      <div class="text">${escape(m.text)}</div>
+      <div class="meta">${meta}</div>
+    </div>
+  </div>`;
+}
+
+function render() {
+  const key = JSON.stringify([events.length, openThread, role]);
+  if (key === lastRendered) return;
+  lastRendered = key;
+
+  const messages = events.filter((e) => e.type === "message");
+  const channel = document.getElementById("channel");
+  channel.innerHTML = messages.filter((m) => m.thread_id === m.id).map((m) => messageHtml(m, false)).join("");
+  channel.scrollTop = channel.scrollHeight;
+
+  history.replaceState(null, "", openThread ? "#" + openThread : location.pathname);
+  document.getElementById("thread").classList.toggle("open", !!openThread);
+  if (openThread) {
+    const list = document.getElementById("thread-list");
+    list.innerHTML = messages.filter((m) => m.thread_id === openThread).map((m) => messageHtml(m, true)).join("");
+    list.scrollTop = list.scrollHeight;
+  }
+}
+
+async function refresh() {
+  events = await (await fetch("/api/events")).json();
+  render();
+}
+
+async function send(text, threadId) {
+  if (!text.trim()) return;
+  const response = await fetch("/api/messages", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ role, text, thread_id: threadId }),
+  });
+  const message = await response.json();
+  if (!threadId) openThread = message.id;
+  await refresh();
+}
+
+document.querySelectorAll(".roles button").forEach((b) => (b.onclick = () => setRole(b.dataset.role)));
+document.getElementById("close").onclick = () => { openThread = null; render(); };
+
+document.getElementById("channel-form").onsubmit = (e) => {
+  e.preventDefault();
+  const input = e.target.querySelector("input");
+  send(input.value, null);
+  input.value = "";
+};
+document.getElementById("thread-form").onsubmit = (e) => {
+  e.preventDefault();
+  const input = e.target.querySelector("input");
+  send(input.value, openThread);
+  input.value = "";
+};
+
+document.body.addEventListener("click", (e) => {
+  if (e.target.dataset.open) { openThread = e.target.dataset.open; render(); }
+});
+
+setRole(role);
+refresh();
+setInterval(refresh, 1500);
+</script>
+</body>
+</html>

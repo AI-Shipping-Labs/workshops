@@ -1,0 +1,41 @@
+# Evaluation cases reconstructed from logs/events.jsonl (see build_eval.py).
+# `expected_answer` is the teacher's answer rewritten to stand on its own,
+# without referring to the bot's earlier reply.
+# `id` is the thread_id of the source thread in the log (or the FAQ entry id for `faq` cases).
+
+- id: 89d940563b
+  question: Is there a discount on the course for students from universities?
+  expected_answer: There's no discout, because the course is free.
+  kind: unanswered
+
+- id: 2bc9c0590c
+  question: what's the minimun score to pass the project
+  expected_answer: "12"
+  kind: corrected
+
+- id: 3203112feb
+  question: how much time do I have to grade my classmates
+  expected_answer: One week.
+  kind: unanswered
+
+- id: cdc3b285e5
+  question: Can I submit homework after the deadline?
+  expected_answer: Yes, as long as the submission form is still open. Once it's closed, you can't submit.
+  kind: corrected
+
+# Positive cases: the bot should keep answering these correctly.
+
+- id: 5df99a82b7
+  question: I just discovered the course can I still join"
+  expected_answer: Yes, as a self-paced learner.
+  kind: accepted
+
+- id: 69d122f12e
+  question: Can I get a certificate if I follow the course at my own pace?
+  expected_answer: No, a certificate is only available if you finish a live cohort.
+  kind: faq
+
+- id: 054f3fd58f
+  question: Where is the course Telegram channel?
+  expected_answer: https://t.me/llm_zoomcamp
+  kind: faq

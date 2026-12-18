@@ -211,3 +211,13 @@ review an assistant’s proposed change, and check the result. You’ll work in
 a simulated Kubernetes cluster.
 
 Tech: HTML · CSS · JavaScript · Kubernetes manifests
+
+## [RAG Eval-Driven Development](2026/2026-12-18-rag-eval-driven-development)
+
+December 18, 2026
+
+Improve a course FAQ bot from real usage. Teacher corrections in the chat logs
+become eval cases, and an LLM judge replays them against the RAG pipeline after
+every change.
+
+Tech: Python · FastAPI · OpenAI · `minsearch` · YAML evals · LLM-as-judge · `uv`
