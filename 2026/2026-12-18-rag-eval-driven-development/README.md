@@ -44,6 +44,7 @@ uv run python run_evals.py --id 89d940563b   # a single case
 - [app.py](app.py): FastAPI chat app, logs every event to `logs/events.jsonl`.
 - [rag.py](rag.py): retrieval over `faq.json` and answer generation.
 - [faq.json](faq.json): the FAQ knowledge base.
+- [faq.start.json](faq.start.json): the FAQ before the fixes, with two wrong records, for following the workshop from the start.
 - [evals.yaml](evals.yaml): the curated eval set.
 - [run_evals.py](run_evals.py): runs the cases and judges the answers.
 - [build_eval.py](build_eval.py) and [eval_cases.jsonl](eval_cases.jsonl): raw dump of failures from the logs.
